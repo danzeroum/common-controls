@@ -1,11 +1,49 @@
 catalog:
   id: danzeroum-common-controls
-  version: 0.1.0
+  version: 0.2.0
   contract_version: "1.0"
   control_schema: schemas/control.schema.json
   controls:
     - id: CTRL-DEP-001
       path: controls/dependency-governance.yaml
+    - id: CTRL-ACC-001
+      path: controls/subject-access-least-privilege.yaml
+    - id: CTRL-ADM-001
+      path: controls/explainable-contestable-automated-decision.yaml
+    - id: CTRL-AIE-001
+      path: controls/ethical-ai.yaml
+    - id: CTRL-AIS-001
+      path: controls/secure-ai.yaml
+    - id: CTRL-ANO-001
+      path: controls/real-anonymization-pseudonymization.yaml
+    - id: CTRL-APP-001
+      path: controls/web-api-application-security.yaml
+    - id: CTRL-BAS-001
+      path: controls/purpose-and-legal-basis.yaml
+    - id: CTRL-CON-001
+      path: controls/prior-granular-recorded-consent.yaml
+    - id: CTRL-CRY-001
+      path: controls/managed-segregated-key-encryption.yaml
+    - id: CTRL-DEV-001
+      path: controls/test-without-production-data.yaml
+    - id: CTRL-FIN-001
+      path: controls/purpose-propagation-audit-trail.yaml
+    - id: CTRL-INV-001
+      path: controls/live-personal-data-inventory.yaml
+    - id: CTRL-LOG-001
+      path: controls/logs-and-errors-without-personal-data.yaml
+    - id: CTRL-MIN-001
+      path: controls/data-minimization.yaml
+    - id: CTRL-RET-001
+      path: controls/retention-with-effective-disposal.yaml
+    - id: CTRL-SEC-001
+      path: controls/secrets-out-of-code-and-client.yaml
+    - id: CTRL-TIT-001
+      path: controls/data-subject-rights-by-technical-means.yaml
+    - id: CTRL-TPR-001
+      path: controls/third-parties-and-dependencies-with-dpa.yaml
+    - id: CTRL-XFR-001
+      path: controls/international-transfer-and-residency.yaml
   mappings:
     - suite: pse-suite
       path: mappings/pse-suite.yaml

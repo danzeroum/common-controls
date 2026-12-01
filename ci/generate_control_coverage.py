@@ -34,7 +34,7 @@ import yaml
 REPO = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = REPO / "docs" / "generated" / "control-coverage.md"
 
-GENERATOR_VERSION = "0.1.0"
+GENERATOR_VERSION = "0.2.0"
 
 
 class GeneratorError(Exception):
@@ -97,6 +97,24 @@ def collect_assertion_info(mappings_docs: dict[str, dict],
                 "in_manifest": in_manifest,
             }
     return out
+
+
+def checks_por_controle(controls_docs: dict, assertions_info: dict) -> tuple[dict, list]:
+    """({assertion implemented: [controles que a exigem]}, [implemented sem controle]).
+
+    "Sem controle" não é defeito do check: é fato técnico que nenhum controle
+    comum ainda usa. O relatório o nomeia para que não vire silêncio.
+    """
+    usado: dict[str, list[str]] = {}
+    for cid, c_doc in controls_docs.items():
+        req = ((c_doc or {}).get("control", {}) or {}).get("required_evidence", {}) or {}
+        for item in req.get("all_of", []) or []:
+            aid = item.get("assertion")
+            if aid:
+                usado.setdefault(aid, []).append(cid)
+    sem = sorted(a for a, i in assertions_info.items()
+                 if i.get("lifecycle") == "implemented" and a not in usado)
+    return usado, sem
 
 
 def generate_markdown(repo_path: Path) -> str:
@@ -184,6 +202,18 @@ def generate_markdown(repo_path: Path) -> str:
                     f"`{artifact}` | {estado} | {eligible} | {lacuna} |"
                 )
 
+    lines.append("")
+    usado, sem_controle = checks_por_controle(controls_docs, assertions_info)
+    implementadas = sorted(a for a, i in assertions_info.items()
+                           if i.get("lifecycle") == "implemented")
+    lines.append("## Checks da suíte × controles")
+    lines.append("")
+    lines.append(f"- Assertions `implemented` no mapping: {len(implementadas)}")
+    lines.append(f"- Usadas por pelo menos um controle: {len(implementadas) - len(sem_controle)}")
+    lines.append("- Sem controle: " + (", ".join(f"`{a}`" for a in sem_controle) if sem_controle else "nenhuma"))
+    lines.append("")
+    lines.append("> Um check é um **fato técnico**. Estar listado num controle não faz do controle")
+    lines.append("> um requisito normativo satisfeito; `passed` num check também não.")
     lines.append("")
     lines.append("## Suites manifest")
     lines.append("")

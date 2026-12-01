@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
-  "version": "0.1.0",
-  "content_root": "sha256:66cb8178ffcea89aa7a03651b8285d82850c4437002b0d26b8fb8c903a4a4254",
+  "version": "0.2.0",
+  "content_root": "sha256:13a7dd6031b9881f6a1693b7fe66c6a6fac23f0402e3c75ace0946ff58885b1c",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -24,11 +24,11 @@
     },
     {
       "path": "VERSION",
-      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
     },
     {
       "path": "catalog.yaml",
-      "sha256": "35e4f4ab183abf1f2648b0f258dcc741563bfabb004775e7c8467cb046393357"
+      "sha256": "b2224b59ebac875413a2e9180b99c62d45bac353184b9a1cf72e28e7492e83aa"
     },
     {
       "path": "ci/canonical_evidence.py",
@@ -36,7 +36,7 @@
     },
     {
       "path": "ci/generate_control_coverage.py",
-      "sha256": "26c607783632a8e0d2bf19762584d71d1d26e59e1a9acf500d5d4ec0b8b4de84"
+      "sha256": "5bba8558076c4b06e54c0e71edaaa155dfa3b9275bb1676479a5155fdaa156b8"
     },
     {
       "path": "ci/lib/control_assessment_builder.py",
@@ -75,8 +75,84 @@
       "sha256": "7dfcf7e844e8c9de8c06cc3979e4cca2579335f8c26ef3305c9f765f29901b5a"
     },
     {
+      "path": "controls/data-minimization.yaml",
+      "sha256": "2401308f2bfa342ed608c3e18898cfba98478ced31724013542fad1d57df87c3"
+    },
+    {
+      "path": "controls/data-subject-rights-by-technical-means.yaml",
+      "sha256": "ff6dd03d971650cc313ba4ede3ac6653dc27ffaf58d421a854254b10b50c57e6"
+    },
+    {
       "path": "controls/dependency-governance.yaml",
       "sha256": "58b6485e5458f137a72c6f49a0d39832940209a42d5762417fbff3565f8598a8"
+    },
+    {
+      "path": "controls/ethical-ai.yaml",
+      "sha256": "a1a2657287c5c9f72959f6cfa25d47937338c278beae9e9b37ace8d50297aad2"
+    },
+    {
+      "path": "controls/explainable-contestable-automated-decision.yaml",
+      "sha256": "40e00489fddf5ce17438f27e9931ce746d9cb043192c067432f008160fcdb210"
+    },
+    {
+      "path": "controls/international-transfer-and-residency.yaml",
+      "sha256": "d039f2525fce1b260727e089130d090feb39411fa582572de58e3d81c871a4b2"
+    },
+    {
+      "path": "controls/live-personal-data-inventory.yaml",
+      "sha256": "db32f5589f32badbf8f9a41eefe5365253dc009a974a19173c4795c796235a8b"
+    },
+    {
+      "path": "controls/logs-and-errors-without-personal-data.yaml",
+      "sha256": "88ab8baefdaa010e933ec5b51f84d52d280f9cd34006589373132182474ec327"
+    },
+    {
+      "path": "controls/managed-segregated-key-encryption.yaml",
+      "sha256": "3dc302b7f01d5aeb17aabc034e4c9ab7bb10046aed65194f5903939c4a35f5f4"
+    },
+    {
+      "path": "controls/prior-granular-recorded-consent.yaml",
+      "sha256": "da8e8f9cedd104beaa61f306e020077b8e34405d63163c68771a11f28705bfc5"
+    },
+    {
+      "path": "controls/purpose-and-legal-basis.yaml",
+      "sha256": "5c1cf3e7479748609a9be0f95efc799768ab85b3c2ef9f30e48971552ef80549"
+    },
+    {
+      "path": "controls/purpose-propagation-audit-trail.yaml",
+      "sha256": "e46e7b8b9c3744d937f5bf25154a952d9d485d836cfbcbbe63deb837bb94d294"
+    },
+    {
+      "path": "controls/real-anonymization-pseudonymization.yaml",
+      "sha256": "c6af63bff05cbfbd40f99afb3051c8ea9651abc5cbf6c6352e29b1d7a9f549c9"
+    },
+    {
+      "path": "controls/retention-with-effective-disposal.yaml",
+      "sha256": "bf4814e8c1ac70696b423ea8831255855a46e31eac4934e86c70a4e8615ab0f9"
+    },
+    {
+      "path": "controls/secrets-out-of-code-and-client.yaml",
+      "sha256": "e99decc61d9121cfc741a24a51b2d5f2e35babec6702cdf3d98f238f38f16c0e"
+    },
+    {
+      "path": "controls/secure-ai.yaml",
+      "sha256": "e5498b551438bf4fc15da3c62738eaaae2be2dff7dcbb6a80020c741ed1afd5a"
+    },
+    {
+      "path": "controls/subject-access-least-privilege.yaml",
+      "sha256": "8bdda2245725c7d0a24c70ae5d48f8c5f07a33500414dfc1bf6ce1afbf8e09f3"
+    },
+    {
+      "path": "controls/test-without-production-data.yaml",
+      "sha256": "a376d5ac6e2af3e989f5d2c1932df636b6a0cb78f10db096501fa348a24ee5e1"
+    },
+    {
+      "path": "controls/third-parties-and-dependencies-with-dpa.yaml",
+      "sha256": "8952a57972fd0314c94acfc42d214d427dea31b94a1dbfe8622dfdea95fbf7d3"
+    },
+    {
+      "path": "controls/web-api-application-security.yaml",
+      "sha256": "5dad685aaf0209c88e17c0cd929d0c177696306c96a58af9f7ed9cc8b4768616"
     },
     {
       "path": "demo-scaffold/Makefile",
@@ -97,6 +173,10 @@
     {
       "path": "docs/ADR-004-pse-adapter-contract-reconciliation.md",
       "sha256": "f14b4ab12441e49ffea17b66a1ee1a70ef25cac924e7c61be07b28c09bb4849d"
+    },
+    {
+      "path": "docs/ADR-005-pse-021-common-controls.md",
+      "sha256": "94c58b52c2fe771559e1c91eb8d6bd60f2e4892b05fa366c75e0fc89e9fdc927"
     },
     {
       "path": "docs/AGENT_EXECUTION_PROMPT.md",
@@ -168,11 +248,11 @@
     },
     {
       "path": "docs/generated/control-coverage.md",
-      "sha256": "70a6f0ba667b23b851674eb019fb1d4e0899eca88ad63d1749a84a064ebbf65b"
+      "sha256": "ff1af973a205a5c6d89bbb1d203f8cc8bad74b6d09a6fb590991ef6cd6b3e0b2"
     },
     {
       "path": "mappings/pse-suite.yaml",
-      "sha256": "25bc6d886a9c071c1ebee5b3caf6ea542f0b95aab0706dcf3954703e7b4435db"
+      "sha256": "44ec78439afbb02ed191cab4ec11c70f49253d9cc326ec88ccab99275b10dd0c"
     },
     {
       "path": "policies/evidence-evaluation.md",
@@ -180,7 +260,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "e747440e7c67a8fa4c336d4087e976abbb98571950fc4f089af122c5ca2ba148"
+      "sha256": "a79bb5f23e68ee2543c57de2c25405404258e0a714a7ba6f44326f7050dadaf2"
     },
     {
       "path": "requirements-dev.txt",
@@ -225,6 +305,10 @@
     {
       "path": "schemas/suite-mapping.schema.json",
       "sha256": "48941392826b0d3bbc7297033880f2a31d84f8f8e550a6942e4275077cb4a328"
+    },
+    {
+      "path": "suites/pse-suite/v0.21.0.yaml",
+      "sha256": "e1b08b65ef744017362ab97b9ea487069428cb009e9715e6fd53bde28e7793c8"
     },
     {
       "path": "suites/pse-suite/v0.3.0.yaml",
@@ -441,6 +525,10 @@
     {
       "path": "tests/test_normalize_pse_evidence_bundle.py",
       "sha256": "36cead52dde12aa71df87e869953b54e47731ec8c7fca7442c5c787706604365"
+    },
+    {
+      "path": "tests/test_pse_021_controls.py",
+      "sha256": "c6ff84298fb5eb496cc972c567eba8c021a66a6a83c8f066151bc2e75dd5976f"
     },
     {
       "path": "tests/test_release_manifest.py",

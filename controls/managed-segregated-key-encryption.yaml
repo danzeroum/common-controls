@@ -1,0 +1,45 @@
+# Controle comum CTRL-CRY-001.
+# Os checks da pse-suite abaixo são FATOS técnicos; este controle NÃO equivale a
+# requisito normativo algum. Evidência organizacional vem do projeto (source: project).
+# lifecycle=active: todas as assertions exigidas são `implemented` no mapping.
+# Artefatos de projeto: o validador nomeado precisa existir no `project`.
+
+control:
+  id: CTRL-CRY-001
+  title: Criptografia com chave gerenciada e segregada
+  purpose: >-
+    Proteger campos sensíveis com cifra de aplicação e manter a chave de pseudonimização fora do alcance do dado que ela protege.
+  lifecycle: active
+
+  required_evidence:
+    all_of:
+      - source: pse-suite
+        assertion: P-06
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: P-18
+        expected_status: passed
+        freshness_days: 30
+
+      - source: project
+        artifact: security/key-management-policy.yaml
+        validator: key_policy_schema
+        expected_status: passed
+
+  evaluation:
+    missing_evidence: not_satisfied
+    errored_evidence: not_satisfied
+    expired_evidence: not_satisfied
+    skipped_evidence: not_satisfied
+    not_assessed_evidence: not_satisfied
+
+  exceptions:
+    allowed: true
+    requires:
+      - risk_id
+      - owner
+      - approved_by
+      - expiry_date
+      - compensating_controls

@@ -1,0 +1,60 @@
+# Controle comum CTRL-APP-001.
+# Os checks da pse-suite abaixo são FATOS técnicos; este controle NÃO equivale a
+# requisito normativo algum. Evidência organizacional vem do projeto (source: project).
+# lifecycle=active: todas as assertions exigidas são `implemented` no mapping.
+# Artefatos de projeto: o validador nomeado precisa existir no `project`.
+
+control:
+  id: CTRL-APP-001
+  title: Segurança da aplicação web e API
+  purpose: >-
+    Cobrir a borda da aplicação: limite de taxa, cabeçalhos, mensagens de erro, dado pessoal em URL e no armazenamento do cliente, e exposição de sourcemap.
+  lifecycle: active
+
+  required_evidence:
+    all_of:
+      - source: pse-suite
+        assertion: P-14
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: P-23
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: S-02
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: S-13
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: S-19
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: S-21
+        expected_status: passed
+        freshness_days: 30
+
+  evaluation:
+    missing_evidence: not_satisfied
+    errored_evidence: not_satisfied
+    expired_evidence: not_satisfied
+    skipped_evidence: not_satisfied
+    not_assessed_evidence: not_satisfied
+
+  exceptions:
+    allowed: true
+    requires:
+      - risk_id
+      - owner
+      - approved_by
+      - expiry_date
+      - compensating_controls

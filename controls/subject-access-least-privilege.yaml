@@ -1,0 +1,50 @@
+# Controle comum CTRL-ACC-001.
+# Os checks da pse-suite abaixo são FATOS técnicos; este controle NÃO equivale a
+# requisito normativo algum. Evidência organizacional vem do projeto (source: project).
+# lifecycle=active: todas as assertions exigidas são `implemented` no mapping.
+# Artefatos de projeto: o validador nomeado precisa existir no `project`.
+
+control:
+  id: CTRL-ACC-001
+  title: Acesso por titular e privilégio mínimo
+  purpose: >-
+    Garantir que cada recurso só seja acessível a quem tem direito sobre ele e que papéis de banco não excedam o necessário.
+  lifecycle: active
+
+  required_evidence:
+    all_of:
+      - source: pse-suite
+        assertion: P-11
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: S-01
+        expected_status: passed
+        freshness_days: 30
+
+      - source: pse-suite
+        assertion: S-15
+        expected_status: passed
+        freshness_days: 30
+
+      - source: project
+        artifact: security/access-review.yaml
+        validator: access_review_schema
+        expected_status: passed
+
+  evaluation:
+    missing_evidence: not_satisfied
+    errored_evidence: not_satisfied
+    expired_evidence: not_satisfied
+    skipped_evidence: not_satisfied
+    not_assessed_evidence: not_satisfied
+
+  exceptions:
+    allowed: true
+    requires:
+      - risk_id
+      - owner
+      - approved_by
+      - expiry_date
+      - compensating_controls
