@@ -43,6 +43,11 @@ e `docs/generated/control-coverage.md`.
 `ci/oscal_assessment_results.py` converte o evidence-bundle da pse-suite (+ evidência do projeto) em **OSCAL
 Assessment Results 1.1.3**, validado contra o esquema oficial vendorizado. Ver `docs/OSCAL_ASSESSMENT_RESULTS.md`.
 
+## Conector piloto (GRC)
+
+`ci/ciso_assistant_connector.py --dry-run` gera o **plano** de requisições para o CISO Assistant a partir do OSCAL AR
+(sem rede, sem credencial, sem escrita). Decisão e comparação de destinos: `docs/ADR-006-grc-connector-pilot.md`.
+
 ## Convenções de segurança
 
 - Ausência, erro, expiração ou incompatibilidade de evidência resulta em `not_satisfied`.

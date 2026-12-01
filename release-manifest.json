@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:77e8e95ab1c6c97eb10453f96a9286f0e33fd4696063a0c38999a85cd4271bef",
+  "content_root": "sha256:5b047ac4c031c3c8f56c14b37f655c36e2ee6cdfc8a165d41cb85e55c9de9963",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -20,7 +20,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "08bd7a1a1fc36d96a704c4b15bcbf854589b0059cea4921cf12e4185a507aee8"
+      "sha256": "574272a58b693d91f7e41163e163e7b1c394b37ec2ba7c3e8af7f046eda7d3d8"
     },
     {
       "path": "VERSION",
@@ -35,6 +35,10 @@
       "sha256": "59022839bf7a62e8e536f91970cd5bcf876eba120c41a590e1b85c946c80d5be"
     },
     {
+      "path": "ci/ciso_assistant_connector.py",
+      "sha256": "f7f8464d1a70886a5503665a853a5d81daa71c0f1da4ceea3e4c3712e8bdbdcc"
+    },
+    {
       "path": "ci/generate_control_coverage.py",
       "sha256": "5bba8558076c4b06e54c0e71edaaa155dfa3b9275bb1676479a5155fdaa156b8"
     },
@@ -45,6 +49,10 @@
     {
       "path": "ci/generate_profiles.py",
       "sha256": "3f5bdd95418440865ed4cb86c03aaf2f92b5becc4042343d96fd36624504b0c7"
+    },
+    {
+      "path": "ci/grc/ciso_assistant_api_subset.json",
+      "sha256": "73b9465ace7f78fe34b769f85aad47d7e08fe824f3707ba44702f89018d0437f"
     },
     {
       "path": "ci/lib/control_assessment_builder.py",
@@ -193,6 +201,10 @@
     {
       "path": "docs/ADR-005-pse-021-common-controls.md",
       "sha256": "94c58b52c2fe771559e1c91eb8d6bd60f2e4892b05fa366c75e0fc89e9fdc927"
+    },
+    {
+      "path": "docs/ADR-006-grc-connector-pilot.md",
+      "sha256": "7b56b2e18947185462e554438b6a9413970ca0c8389cb52aa61610398fa5d956"
     },
     {
       "path": "docs/AGENT_EXECUTION_PROMPT.md",
@@ -605,6 +617,10 @@
     {
       "path": "tests/test_catalog_mutations.py",
       "sha256": "7fb44963c64f01f5d912d514f5aa7007dadbc02ed657180fb96ca87824436bb3"
+    },
+    {
+      "path": "tests/test_ciso_assistant_connector.py",
+      "sha256": "ff1f691d216b373e816077bd78512c4b8ea16661972b194aacb9b6e31a58bc15"
     },
     {
       "path": "tests/test_delivery_package.py",
