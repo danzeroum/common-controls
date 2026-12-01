@@ -1,14 +1,13 @@
 # Mapping da suíte pse-suite para o catálogo common-controls.
 #
-# Cada assertion declara seu lifecycle:
-#   - implemented: emitida por release verificável da suíte (elegível para controle ativo)
-#   - planned: intenção declarada no manifesto da suíte mas não emitida (NÃO elegível)
+# Aponta para o manifesto v0.21.0 (suites/pse-suite/v0.21.0.yaml): 58 checks
+# `implemented` e `blocking_eligible: true`. As duas assertions PSE-DEP-* seguem
+# PLANEJADAS — o adaptador evidence-bundle não as emite — então CTRL-DEP-001
+# continua `planned`.
 #
-# As duas assertions PSE-DEP-* são PLANEADAS na release v0.3.0 verificável.
-# Quando o adapter PSE para evidence-bundle/v1 existir (M3 do plano), elas
-# podem migrar para lifecycle: implemented e blocking_eligible: true.
-#
-# Até lá, CTRL-DEP-001 não pode ser avaliado como 'satisfied' com base em PSE.
+# `blocking_eligible: true` diz que a assertion PODE compor a evidência exigida
+# de um controle. NÃO significa que ela satisfaz um controle sozinha, nem que
+# satisfaz requisito normativo algum.
 #
 # Schema: schemas/suite-mapping.schema.json
 
@@ -16,9 +15,357 @@ suite_mapping:
   suite_id: pse-suite
   contract_version: "1.0"
   source_schema: laudo-pse-1.0
-  suite_version: "0.3.0"
+  suite_version: "0.21.0"
 
   assertions:
+    - id: P-01
+      capability: privacy.log-pii-masking
+      description: "PII em logs/prints sem mascaramento (check P-01 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-02
+      capability: privacy.retention-purge-job
+      description: "Retencao declarada sem job de purga (check P-02 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-03
+      capability: privacy.soft-delete-elimination
+      description: "Soft-delete sem eliminacao fisica / crypto-shredding (check P-03 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-04
+      capability: privacy.data-catalog-liveness
+      description: "Catalogo vivo de dados (check P-04 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-05
+      capability: privacy.dto-minimization
+      description: "Minimizacao por jornada — DTO rejeita campo fora da allowlist (check P-05 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-06
+      capability: privacy.pseudonymization-key-segregation
+      description: "Pseudonimizacao com chave segregada (check P-06 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-07
+      capability: privacy.consent-granularity
+      description: "Consentimento granular por finalidade, opt-in, com registro (check P-07 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-08
+      capability: privacy.sensitive-legal-basis
+      description: "Dado sensivel nunca com base legal legitimo interesse (check P-08 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-09
+      capability: privacy.k-anonymity
+      description: "k-anonimato em agregacoes de BI (check P-09 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-10
+      capability: privacy.portability-endpoint
+      description: "Portabilidade — endpoint de exportacao existe e responde (check P-10 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-11
+      capability: privacy.oracle-resource
+      description: "Oraculo de existencia — 403 vs 404 distinguivel (check P-11 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-13
+      capability: privacy.consent-prechecked
+      description: "Controle de consentimento pre-marcado (check P-13 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-14
+      capability: privacy.client-storage-pii
+      description: "PII no armazenamento do cliente ou na URL (check P-14 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-15
+      capability: privacy.training-feature-purpose
+      description: "Dado pessoal como feature de treino sem finalidade declarada (check P-15 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-16
+      capability: privacy.training-dataset-governance
+      description: "Dataset de treino sem governanca declarada (check P-16 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-17
+      capability: privacy.sensitive-search-filter
+      description: "Endpoint de busca aceita filtro sensivel sem bloqueio (check P-17 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-18
+      capability: privacy.field-encryption-managed-key
+      description: "Campo sensivel persistido sem cifra de aplicacao com chave gerenciada (check P-18 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-19
+      capability: privacy.event-log-crypto-shredding
+      description: "Log de eventos com PII sem crypto-shredding (check P-19 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-20
+      capability: privacy.unkeyed-hash-anonymization
+      description: "Hash determinístico sem chave tratado como anonimizacao (check P-20 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-22
+      capability: privacy.consent-before-trackers
+      description: "Rastreador ou cookie nao essencial antes de qualquer consentimento (check P-22 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-23
+      capability: privacy.pii-in-transit-url
+      description: "PII em transito na URL, no formulario GET ou no Referer (check P-23 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: P-24
+      capability: privacy.published-file-metadata
+      description: "Metadado de localizacao ou autoria em arquivo publicado (check P-24 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-01
+      capability: security.bola-idor
+      description: "BOLA/IDOR — recurso de titular sem assertOwnership (check S-01 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-02
+      capability: security.rate-limit
+      description: "Rate limit + paginacao por cursor (anti-extracao em massa) (check S-02 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-03
+      capability: security.pii-in-error
+      description: "Erros e webhooks sem PII no payload (check S-03 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-04
+      capability: security.third-party-dpa
+      description: "Manifesto de terceiros — host externo registrado com DPA (check S-04 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-05
+      capability: security.egress-payload
+      description: "Payload minimo de egresso — schema por destino, PII proibida (check S-05 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-06
+      capability: security.hardcoded-credential
+      description: "Chave por parceiro — nenhuma API key global/hardcoded (check S-06 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-07
+      capability: security.purpose-audit-log
+      description: "Propagacao de finalidade (X-Purpose) + log de auditoria estruturado (check S-07 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-08
+      capability: security.international-transfer
+      description: "Transferencia internacional exige base declarada no manifesto (check S-08 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-09
+      capability: security.client-token-persistence
+      description: "Token sensivel persistido no cliente (check S-09 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-10
+      capability: security.prompt-injection
+      description: "Injecao de prompt (instrucao, invisivel, flooding) (check S-10 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-11
+      capability: security.model-output-sink
+      description: "Saida do modelo em sink perigoso sem validacao (check S-11 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-12
+      capability: security.x-ethics-ontology
+      description: "Ontologia x-ethics ausente ou nao implementada no contrato (check S-12 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-13
+      capability: security.stack-trace-exposure
+      description: "Resposta de erro expoe pilha, caminho ou versao interna (check S-13 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-14
+      capability: security.prod-dump-restore
+      description: "Dump de producao restaurado em ambiente inferior sem descaracterizar (check S-14 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-15
+      capability: security.db-role-least-privilege
+      description: "Role de banco com privilegio excessivo (check S-15 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-16
+      capability: security.data-residency
+      description: "Persistencia fora da residencia de dados declarada (check S-16 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-17
+      capability: security.session-cookie-flags
+      description: "Cookie de sessao sem HttpOnly, Secure ou SameSite (check S-17 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-18
+      capability: security.frontend-third-party
+      description: "Terceiro observado no carregamento fora do manifesto (check S-18 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-19
+      capability: security.security-headers
+      description: "Documento sem cabecalho de seguranca, ou com mixed content (check S-19 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-20
+      capability: security.client-served-credential
+      description: "Credencial servida ao cliente em JS ou JSON de origem (check S-20 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-21
+      capability: security.sourcemap-production
+      description: "Bundle referencia sourcemap em producao (check S-21 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: S-22
+      capability: security.purpose-legal-basis-binding
+      description: "Finalidade sem base legal amarrada e sem recusa da combinacao invalida (check S-22 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-00
+      capability: ethics.automated-decision-scope
+      description: "Escopo do pack de etica (guarda) — ha decisao automatizada sobre pessoas? (check E-00 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-01
+      capability: ethics.decision-explanation
+      description: "Decisao automatizada sem explicacao (motivo/fatores/reason_code) (check E-01 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-02
+      capability: ethics.decision-log
+      description: "Decision log estruturado (modelo_v, features, score, limiar, revisor) (check E-02 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-03
+      capability: ethics.contestation-endpoint
+      description: "Contestacao — endpoint de recurso com protocolo e SLA (check E-03 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-04
+      capability: ethics.human-in-the-loop
+      description: "HITL — decisoes criticas com rota de revisao humana (check E-04 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-05
+      capability: ethics.discrimination-proxy
+      description: "Proxy de discriminacao — feature proibida no pipeline (check E-05 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-06
+      capability: ethics.fairness-disparity
+      description: "Drift de disparidade — DPD por grupo vs baseline (check E-06 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-07
+      capability: ethics.model-card
+      description: "Model Card + Datasheet presentes, versionados e validos (check E-07 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-08
+      capability: ethics.lineage-traceability
+      description: "Provenance/lineage — origem, transformacao e destino rastreaveis (check E-08 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-09
+      capability: ethics.kill-switch
+      description: "Kill switch / modo degradado digno, documentado e testavel (check E-09 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-10
+      capability: ethics.uncertainty-quantification
+      description: "Incerteza quantificada em decisoes pontuais (check E-10 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-11
+      capability: ethics.llm-prompt-pii-redaction
+      description: "PII em prompt de LLM sem redacao (check E-11 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-12
+      capability: ethics.derived-anonymity-claim
+      description: "Embedding/hash exportado como se fosse anonimo (check E-12 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
+    - id: E-13
+      capability: ethics.undeclared-dependency-host
+      description: "Dependencia com host nao declarado no manifesto (check E-13 da pse-suite; fato técnico, não conformidade)."
+      lifecycle: implemented
+      blocking_eligible: true
+
     - id: PSE-DEP-INVENTORY-MATCH
       capability: security.dependency-inventory
       description: >-

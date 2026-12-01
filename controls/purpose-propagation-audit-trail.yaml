@@ -1,0 +1,35 @@
+# Controle comum CTRL-FIN-001.
+# Os checks da pse-suite abaixo são FATOS técnicos; este controle NÃO equivale a
+# requisito normativo algum. Evidência organizacional vem do projeto (source: project).
+# lifecycle=active: todas as assertions exigidas são `implemented` no mapping.
+# Artefatos de projeto: o validador nomeado precisa existir no `project`.
+
+control:
+  id: CTRL-FIN-001
+  title: Finalidade propagada e trilha de auditoria
+  purpose: >-
+    Fazer a finalidade acompanhar o dado entre camadas e deixar trilha de auditoria estruturada.
+  lifecycle: active
+
+  required_evidence:
+    all_of:
+      - source: pse-suite
+        assertion: S-07
+        expected_status: passed
+        freshness_days: 30
+
+  evaluation:
+    missing_evidence: not_satisfied
+    errored_evidence: not_satisfied
+    expired_evidence: not_satisfied
+    skipped_evidence: not_satisfied
+    not_assessed_evidence: not_satisfied
+
+  exceptions:
+    allowed: true
+    requires:
+      - risk_id
+      - owner
+      - approved_by
+      - expiry_date
+      - compensating_controls
