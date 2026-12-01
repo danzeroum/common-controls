@@ -1,0 +1,191 @@
+universe:
+  framework: ISO/IEC 27001:2022 — Anexo A (controles de referencia, numeracao da ISO/IEC 27002:2022)
+  size: 93
+  titles: redacao propria, curta, NAO verificada contra a norma; o ID e a referencia
+  items:
+  - id: '5.1'
+    title: Políticas de segurança
+  - id: '5.2'
+    title: Papéis e responsabilidades
+  - id: '5.3'
+    title: Segregação de funções
+  - id: '5.4'
+    title: Responsabilidades da direção
+  - id: '5.5'
+    title: Contato com autoridades
+  - id: '5.6'
+    title: Contato com grupos especializados
+  - id: '5.7'
+    title: Inteligência de ameaças
+  - id: '5.8'
+    title: Segurança em projetos
+  - id: '5.9'
+    title: Inventário de ativos
+  - id: '5.10'
+    title: Uso aceitável de ativos
+  - id: '5.11'
+    title: Devolução de ativos
+  - id: '5.12'
+    title: Classificação da informação
+  - id: '5.13'
+    title: Rotulagem
+  - id: '5.14'
+    title: Transferência de informação
+  - id: '5.15'
+    title: Controle de acesso
+  - id: '5.16'
+    title: Gestão de identidades
+  - id: '5.17'
+    title: Informação de autenticação
+  - id: '5.18'
+    title: Direitos de acesso
+  - id: '5.19'
+    title: Segurança com fornecedores
+  - id: '5.20'
+    title: Segurança em acordos com fornecedores
+  - id: '5.21'
+    title: Cadeia de suprimentos de TIC
+  - id: '5.22'
+    title: Monitoramento de serviços de fornecedores
+  - id: '5.23'
+    title: Uso de serviços em nuvem
+  - id: '5.24'
+    title: Planejamento de gestão de incidentes
+  - id: '5.25'
+    title: Avaliação de eventos
+  - id: '5.26'
+    title: Resposta a incidentes
+  - id: '5.27'
+    title: Aprendizado com incidentes
+  - id: '5.28'
+    title: Coleta de evidências
+  - id: '5.29'
+    title: Segurança durante disrupções
+  - id: '5.30'
+    title: Prontidão de TIC para continuidade
+  - id: '5.31'
+    title: Requisitos legais e contratuais
+  - id: '5.32'
+    title: Propriedade intelectual
+  - id: '5.33'
+    title: Proteção de registros
+  - id: '5.34'
+    title: Privacidade e proteção de dados pessoais
+  - id: '5.35'
+    title: Revisão independente
+  - id: '5.36'
+    title: Conformidade com políticas
+  - id: '5.37'
+    title: Procedimentos operacionais documentados
+  - id: '6.1'
+    title: Verificação de candidatos
+  - id: '6.2'
+    title: Termos de contratação
+  - id: '6.3'
+    title: Conscientização e treinamento
+  - id: '6.4'
+    title: Processo disciplinar
+  - id: '6.5'
+    title: Responsabilidades após desligamento
+  - id: '6.6'
+    title: Acordos de confidencialidade
+  - id: '6.7'
+    title: Trabalho remoto
+  - id: '6.8'
+    title: Notificação de eventos
+  - id: '7.1'
+    title: Perímetros físicos
+  - id: '7.2'
+    title: Entrada física
+  - id: '7.3'
+    title: Proteção de escritórios e salas
+  - id: '7.4'
+    title: Monitoramento físico
+  - id: '7.5'
+    title: Proteção contra ameaças físicas
+  - id: '7.6'
+    title: Trabalho em áreas seguras
+  - id: '7.7'
+    title: Mesa e tela limpas
+  - id: '7.8'
+    title: Posicionamento de equipamentos
+  - id: '7.9'
+    title: Ativos fora das instalações
+  - id: '7.10'
+    title: Mídias de armazenamento
+  - id: '7.11'
+    title: Utilidades de suporte
+  - id: '7.12'
+    title: Cabeamento
+  - id: '7.13'
+    title: Manutenção de equipamentos
+  - id: '7.14'
+    title: Descarte seguro de equipamentos
+  - id: '8.1'
+    title: Dispositivos de usuário final
+  - id: '8.2'
+    title: Acessos privilegiados
+  - id: '8.3'
+    title: Restrição de acesso à informação
+  - id: '8.4'
+    title: Acesso ao código-fonte
+  - id: '8.5'
+    title: Autenticação segura
+  - id: '8.6'
+    title: Gestão de capacidade
+  - id: '8.7'
+    title: Proteção contra malware
+  - id: '8.8'
+    title: Gestão de vulnerabilidades técnicas
+  - id: '8.9'
+    title: Gestão de configuração
+  - id: '8.10'
+    title: Exclusão de informação
+  - id: '8.11'
+    title: Mascaramento de dados
+  - id: '8.12'
+    title: Prevenção de vazamento de dados
+  - id: '8.13'
+    title: Cópias de segurança
+  - id: '8.14'
+    title: Redundância
+  - id: '8.15'
+    title: Registro de eventos (logs)
+  - id: '8.16'
+    title: Monitoramento de atividades
+  - id: '8.17'
+    title: Sincronização de relógios
+  - id: '8.18'
+    title: Utilitários privilegiados
+  - id: '8.19'
+    title: Instalação de software
+  - id: '8.20'
+    title: Segurança de redes
+  - id: '8.21'
+    title: Segurança de serviços de rede
+  - id: '8.22'
+    title: Segregação de redes
+  - id: '8.23'
+    title: Filtragem web
+  - id: '8.24'
+    title: Uso de criptografia
+  - id: '8.25'
+    title: Ciclo de vida de desenvolvimento seguro
+  - id: '8.26'
+    title: Requisitos de segurança de aplicações
+  - id: '8.27'
+    title: Arquitetura de sistemas segura
+  - id: '8.28'
+    title: Codificação segura
+  - id: '8.29'
+    title: Testes de segurança
+  - id: '8.30'
+    title: Desenvolvimento terceirizado
+  - id: '8.31'
+    title: Separação de ambientes
+  - id: '8.32'
+    title: Gestão de mudanças
+  - id: '8.33'
+    title: Informação de teste
+  - id: '8.34'
+    title: Proteção em testes de auditoria

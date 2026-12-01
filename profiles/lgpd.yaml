@@ -1,0 +1,333 @@
+# Perfil lgpd — GERADO por ci/generate_profiles.py; não editar à mão.
+# Corrija profiles/_source/ e regenere. coverage: technical-partial | none.
+# NUNCA é conformidade: toda ligação exige revisão humana.
+profile:
+  id: lgpd
+  framework: LGPD (Lei 13.709/2018) — artigos citados em base_legal da pse-suite
+  status: staging — sugestão de analista, a revisar
+  source:
+    analyst_suggestion: profiles/_source/analyst-suggestion.yaml
+    universe: profiles/_source/universe-lgpd.yaml
+    suite_basis:
+      id: pse-suite
+      version: 0.21.0
+      commit: 91a937fdf586d8f13142b486eea032bec1c46fa1
+  titles: redacao propria, curta; o numero do artigo e a referencia
+  universe:
+    size: null
+    nota: 'universo NAO enumerado: so os artigos ja presentes em base_legal; coverage none nao se aplica'
+    enumerated: false
+  assessment_policy:
+    max_coverage: technical-partial
+    requires_human_review: true
+    satisfying_status:
+    - passed
+    states_carried_unchanged:
+    - failed
+    - skipped
+    - errored
+    - not_assessed
+    - auditado_parcial
+    - fora_de_alcance
+    rule: Ausência de achado não é conformidade. Só `passed` satisfaz evidência de um controle comum;
+      indeterminado (errored), pulado, não avaliado, AUDITADO PARCIAL e FORA DE ALCANCE devem chegar ao
+      item normativo como estão, nunca promovidos.
+    never:
+    - conformidade
+    - certificação
+    - percentual de conformidade
+  items:
+  - id: Art. 5 I
+    title: Definição de dado pessoal
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-MIN-001
+    via_checks:
+    - P-24
+  - id: Art. 6
+    title: Princípios (geral)
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ANO-001
+    via_checks:
+    - P-20
+  - id: Art. 6 I
+    title: Finalidade
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-BAS-001
+    - CTRL-INV-001
+    via_checks:
+    - P-15
+    - P-16
+    - S-22
+  - id: Art. 6 III
+    title: Necessidade (minimização)
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ACC-001
+    - CTRL-AIS-001
+    - CTRL-MIN-001
+    via_checks:
+    - P-05
+    - P-15
+    - P-24
+    - S-05
+    - S-15
+  - id: Art. 6 IX
+    title: Não discriminação
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    via_checks:
+    - P-17
+    - E-05
+  - id: Art. 6 V
+    title: Qualidade dos dados
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-INV-001
+    via_checks:
+    - P-16
+  - id: Art. 6 VI
+    title: Transparência
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-INV-001
+    via_checks:
+    - S-12
+  - id: Art. 6 VII
+    title: Segurança (como citado no catálogo)
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-APP-001
+    via_checks:
+    - P-14
+    - P-23
+  - id: Art. 6 VIII
+    title: Prevenção
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-APP-001
+    - CTRL-DEV-001
+    via_checks:
+    - S-13
+    - S-14
+    - S-19
+  - id: Art. 7
+    title: Bases legais
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-BAS-001
+    - CTRL-CON-001
+    via_checks:
+    - P-07
+    - S-22
+  - id: Art. 7 I
+    title: Consentimento como base legal
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CON-001
+    via_checks:
+    - P-22
+  - id: Art. 7 V
+    title: Execução de contrato (como citado no catálogo)
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CON-001
+    via_checks:
+    - P-13
+  - id: Art. 8
+    title: Consentimento — forma e requisitos
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CON-001
+    via_checks:
+    - P-07
+    - P-22
+  - id: Art. 8 §1
+    title: Consentimento — destaque em cláusula
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CON-001
+    via_checks:
+    - P-13
+  - id: Art. 11
+    title: Dados sensíveis
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    - CTRL-BAS-001
+    - CTRL-CRY-001
+    via_checks:
+    - P-08
+    - P-17
+    - P-18
+  - id: Art. 12
+    title: Dado anonimizado
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ANO-001
+    via_checks:
+    - P-20
+    - E-12
+  - id: Art. 15
+    title: Término do tratamento
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-RET-001
+    via_checks:
+    - P-02
+  - id: Art. 16
+    title: Eliminação após o término
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-INV-001
+    - CTRL-RET-001
+    via_checks:
+    - P-02
+    - P-16
+    - P-19
+  - id: Art. 18
+    title: Direitos do titular
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    via_checks:
+    - E-03
+  - id: Art. 18 V
+    title: Portabilidade
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-TIT-001
+    via_checks:
+    - P-10
+  - id: Art. 18 VI
+    title: Eliminação de dados tratados com consentimento
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-RET-001
+    via_checks:
+    - P-03
+    - P-19
+  - id: Art. 20
+    title: Decisões automatizadas
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-AIE-001
+    via_checks:
+    - E-01
+    - E-02
+    - E-07
+  - id: Art. 20 §3
+    title: Revisão de decisões automatizadas (como citado)
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    via_checks:
+    - E-04
+  - id: Art. 33
+    title: Transferência internacional
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-XFR-001
+    via_checks:
+    - S-08
+    - S-16
+  - id: Art. 37
+    title: Registro das operações de tratamento
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-FIN-001
+    - CTRL-INV-001
+    - CTRL-TPR-001
+    via_checks:
+    - P-04
+    - S-07
+    - S-18
+    - E-02
+    - E-08
+  - id: Art. 39
+    title: Instruções ao operador
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-TPR-001
+    via_checks:
+    - S-04
+    - S-18
+    - E-13
+  - id: Art. 42
+    title: Responsabilidade e ressarcimento
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-ANO-001
+    - CTRL-TPR-001
+    via_checks:
+    - S-18
+    - E-11
+    - E-12
+    - E-13
+  - id: Art. 46
+    title: Medidas de segurança
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ACC-001
+    - CTRL-AIS-001
+    - CTRL-APP-001
+    - CTRL-CRY-001
+    - CTRL-DEV-001
+    - CTRL-INV-001
+    - CTRL-LOG-001
+    - CTRL-SEC-001
+    via_checks:
+    - P-01
+    - P-06
+    - P-14
+    - P-18
+    - P-23
+    - S-03
+    - S-06
+    - S-09
+    - S-10
+    - S-11
+    - S-12
+    - S-13
+    - S-14
+    - S-15
+    - S-17
+    - S-19
+    - S-20
+    - S-21
+    - E-11

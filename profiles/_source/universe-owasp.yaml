@@ -1,0 +1,99 @@
+universe:
+  framework: OWASP — API Security Top 10 (2023), Top 10 (2021), LLM Top 10
+  versions:
+    api: '2023'
+    top10: '2021'
+    llm: 'v1.1 (numeracao implicita nas citacoes do catalogo: LLM01 injecao de prompt, LLM02 saida insegura;
+      conferir — a lista 2025 renumera)'
+  titles: nomes curtos em redacao propria, NAO verificados; o ID e a referencia
+  items:
+  - id: API1
+    list: api
+    title: BOLA — autorização por objeto
+  - id: API2
+    list: api
+    title: Autenticação quebrada
+  - id: API3
+    list: api
+    title: Autorização por propriedade de objeto
+  - id: API4
+    list: api
+    title: Consumo irrestrito de recursos
+  - id: API5
+    list: api
+    title: Autorização por função
+  - id: API6
+    list: api
+    title: Fluxos de negócio sensíveis sem proteção
+  - id: API7
+    list: api
+    title: SSRF
+  - id: API8
+    list: api
+    title: Configuração incorreta de segurança
+  - id: API9
+    list: api
+    title: Gestão inadequada de inventário
+  - id: API10
+    list: api
+    title: Consumo inseguro de APIs
+  - id: A01
+    list: top10
+    title: Controle de acesso quebrado
+  - id: A02
+    list: top10
+    title: Falhas criptográficas
+  - id: A03
+    list: top10
+    title: Injeção
+  - id: A04
+    list: top10
+    title: Design inseguro
+  - id: A05
+    list: top10
+    title: Configuração incorreta de segurança
+  - id: A06
+    list: top10
+    title: Componentes vulneráveis e desatualizados
+  - id: A07
+    list: top10
+    title: Falhas de identificação e autenticação
+  - id: A08
+    list: top10
+    title: Falhas de integridade de software e dados
+  - id: A09
+    list: top10
+    title: Falhas de registro e monitoramento
+  - id: A10
+    list: top10
+    title: SSRF
+  - id: LLM01
+    list: llm
+    title: Injeção de prompt
+  - id: LLM02
+    list: llm
+    title: Tratamento inseguro de saída
+  - id: LLM03
+    list: llm
+    title: Envenenamento de dados de treino
+  - id: LLM04
+    list: llm
+    title: Negação de serviço do modelo
+  - id: LLM05
+    list: llm
+    title: Vulnerabilidades da cadeia de suprimentos
+  - id: LLM06
+    list: llm
+    title: Divulgação de informação sensível
+  - id: LLM07
+    list: llm
+    title: Design inseguro de plugins
+  - id: LLM08
+    list: llm
+    title: Agência excessiva
+  - id: LLM09
+    list: llm
+    title: Confiança excessiva
+  - id: LLM10
+    list: llm
+    title: Roubo de modelo
