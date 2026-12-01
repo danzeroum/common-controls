@@ -1,0 +1,707 @@
+{
+ "_provenance": {
+  "source": "OpenAPI served by CISO Assistant Community backend image ghcr.io/intuitem/ciso-assistant-community/backend:latest running locally in Docker (DJANGO_DEBUG=True), GET /api/schema/?format=json",
+  "api_version": "v4.3.5",
+  "image_digest": "sha256:fdc17e6f05001340e3fd307925be31e0eb1ce6f74957bb6f6e84564954a6df05",
+  "retrieved": "2026-12-01",
+  "note": "subconjunto podado: apenas os caminhos e schemas usados pelo conector"
+ },
+ "paths": {
+  "/api/applied-controls/": {
+   "get": {
+    "operationId": "applied_controls_list",
+    "requestBody_ref": {}
+   },
+   "post": {
+    "operationId": "applied_controls_create",
+    "requestBody_ref": {
+     "application/json": "#/components/schemas/AppliedControlWrite",
+     "application/x-www-form-urlencoded": "#/components/schemas/AppliedControlWrite",
+     "multipart/form-data": "#/components/schemas/AppliedControlWrite"
+    }
+   }
+  },
+  "/api/evidences/": {
+   "get": {
+    "operationId": "evidences_list",
+    "requestBody_ref": {}
+   },
+   "post": {
+    "operationId": "evidences_create",
+    "requestBody_ref": {
+     "application/json": "#/components/schemas/EvidenceWrite",
+     "application/x-www-form-urlencoded": "#/components/schemas/EvidenceWrite",
+     "multipart/form-data": "#/components/schemas/EvidenceWrite"
+    }
+   }
+  },
+  "/api/evidence-revisions/": {
+   "get": {
+    "operationId": "evidence_revisions_list",
+    "requestBody_ref": {}
+   },
+   "post": {
+    "operationId": "evidence_revisions_create",
+    "requestBody_ref": {
+     "application/json": "#/components/schemas/EvidenceRevisionWrite",
+     "application/x-www-form-urlencoded": "#/components/schemas/EvidenceRevisionWrite",
+     "multipart/form-data": "#/components/schemas/EvidenceRevisionWrite"
+    }
+   }
+  },
+  "/api/requirement-assessments/": {
+   "get": {
+    "operationId": "requirement_assessments_list",
+    "requestBody_ref": {}
+   },
+   "post": {
+    "operationId": "requirement_assessments_create",
+    "requestBody_ref": {
+     "application/json": "#/components/schemas/RequirementAssessmentWrite",
+     "application/x-www-form-urlencoded": "#/components/schemas/RequirementAssessmentWrite",
+     "multipart/form-data": "#/components/schemas/RequirementAssessmentWrite"
+    }
+   }
+  },
+  "/api/folders/": {
+   "get": {
+    "operationId": "folders_list",
+    "requestBody_ref": {}
+   },
+   "post": {
+    "operationId": "folders_create",
+    "requestBody_ref": {
+     "application/json": "#/components/schemas/FolderWrite",
+     "application/x-www-form-urlencoded": "#/components/schemas/FolderWrite",
+     "multipart/form-data": "#/components/schemas/FolderWrite"
+    }
+   }
+  },
+  "/api/frameworks/": {
+   "get": {
+    "operationId": "frameworks_list",
+    "requestBody_ref": {}
+   },
+   "post": {
+    "operationId": "frameworks_create",
+    "requestBody_ref": {
+     "application/json": "#/components/schemas/FrameworkWrite",
+     "application/x-www-form-urlencoded": "#/components/schemas/FrameworkWrite",
+     "multipart/form-data": "#/components/schemas/FrameworkWrite"
+    }
+   }
+  },
+  "/api/compliance-assessments/": {
+   "get": {
+    "operationId": "compliance_assessments_list",
+    "requestBody_ref": {}
+   },
+   "post": {
+    "operationId": "compliance_assessments_create",
+    "requestBody_ref": {
+     "application/json": "#/components/schemas/ComplianceAssessmentWrite",
+     "application/x-www-form-urlencoded": "#/components/schemas/ComplianceAssessmentWrite",
+     "multipart/form-data": "#/components/schemas/ComplianceAssessmentWrite"
+    }
+   }
+  }
+ },
+ "schemas": {
+  "AppliedControlWrite": {
+   "type": "object",
+   "description": "Enforces the commitment state machine on a write serializer.\n\nThe fields are declared here, not on the model, so the ordinary update path drives it.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid",
+     "readOnly": true
+    },
+    "genericcollection": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid",
+      "writeOnly": true
+     },
+     "writeOnly": true
+    },
+    "findings": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "requirement_assessments": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "stakeholders": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "task_templates": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "incidents": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "vulnerabilities": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "control_documents": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "cost": {
+     "nullable": true
+    },
+    "integration_config": {
+     "type": "string",
+     "format": "uuid",
+     "writeOnly": true,
+     "nullable": true
+    },
+    "remote_object_id": {
+     "type": "string",
+     "writeOnly": true,
+     "nullable": true
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time",
+     "readOnly": true
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time",
+     "readOnly": true
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "description": {
+     "type": "string",
+     "nullable": true
+    },
+    "priority": {
+     "nullable": true,
+     "minimum": 0,
+     "maximum": 9223372036854775807,
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/PriorityEnum"
+      },
+      {
+       "$ref": "#/components/schemas/NullEnum"
+      }
+     ]
+    },
+    "ref_id": {
+     "type": "string",
+     "nullable": true,
+     "title": "Reference id",
+     "maxLength": 100
+    },
+    "category": {
+     "nullable": true,
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/Category3aaEnum"
+      },
+      {
+       "$ref": "#/components/schemas/BlankEnum"
+      },
+      {
+       "$ref": "#/components/schemas/NullEnum"
+      }
+     ]
+    },
+    "csf_function": {
+     "nullable": true,
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/CsfFunctionEnum"
+      },
+      {
+       "$ref": "#/components/schemas/BlankEnum"
+      },
+      {
+       "$ref": "#/components/schemas/NullEnum"
+      }
+     ]
+    },
+    "status": {
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/Status436Enum"
+      },
+      {
+       "$ref": "#/components/schemas/BlankEnum"
+      }
+     ]
+    },
+    "start_date": {
+     "type": "string",
+     "format": "date",
+     "nullable": true,
+     "description": "Start date (useful for timeline)"
+    },
+    "eta": {
+     "type": "string",
+     "format": "date",
+     "nullable": true,
+     "description": "Estimated Time of Arrival"
+    },
+    "expiry_date": {
+     "type": "string",
+     "format": "date",
+     "nullable": true,
+     "description": "Date after which the applied control is no longer valid"
+    },
+    "link": {
+     "type": "string",
+     "nullable": true,
+     "description": "External url for action follow-up (eg. Jira ticket)",
+     "maxLength": 2048
+    },
+    "effort": {
+     "nullable": true,
+     "description": "Relative effort of the measure (using T-Shirt sizing)\n\n* `XS` - Extra Small\n* `S` - Small\n* `M` - Medium\n* `L` - Large\n* `XL` - Extra Large",
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/EffortEnum"
+      },
+      {
+       "$ref": "#/components/schemas/BlankEnum"
+      },
+      {
+       "$ref": "#/components/schemas/NullEnum"
+      }
+     ]
+    },
+    "control_impact": {
+     "nullable": true,
+     "title": "Impact",
+     "minimum": -9223372036854775808,
+     "maximum": 9223372036854775807,
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/ControlImpactEnum"
+      },
+      {
+       "$ref": "#/components/schemas/NullEnum"
+      }
+     ]
+    },
+    "progress_field": {
+     "type": "integer",
+     "maximum": 100,
+     "minimum": 0
+    },
+    "observation": {
+     "type": "string",
+     "nullable": true
+    },
+    "folder": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "reference_control": {
+     "type": "string",
+     "format": "uuid",
+     "nullable": true
+    },
+    "filtering_labels": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Labels"
+     },
+     "title": "Labels"
+    },
+    "evidences": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "metric_instances": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "assets": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "owner": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "security_exceptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "objectives": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "required": [
+    "created_at",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "EvidenceWrite": {
+   "type": "object",
+   "description": "Notifies actors newly added to the fields of `assignment_notifications`\n({m2m field: notification type}) once the save commits.\n\nWraps save() rather than create()/update(), so it sees the final members even\nwhen a subclass sets the m2m itself.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid",
+     "readOnly": true
+    },
+    "genericcollection": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid",
+      "writeOnly": true
+     },
+     "writeOnly": true
+    },
+    "applied_controls": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "requirement_assessments": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "findings": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "findings_assessments": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "security_exceptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "timeline_entries": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "contracts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "task_templates": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "vulnerabilities": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "owner": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "attachment": {
+     "type": "string",
+     "format": "uri",
+     "nullable": true
+    },
+    "link": {
+     "type": "string",
+     "format": "uri"
+    },
+    "observation": {
+     "type": "string",
+     "writeOnly": true,
+     "nullable": true
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time",
+     "readOnly": true
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time",
+     "readOnly": true
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "description": {
+     "type": "string",
+     "nullable": true
+    },
+    "ref_id": {
+     "type": "string",
+     "nullable": true,
+     "title": "Reference ID",
+     "maxLength": 100
+    },
+    "status": {
+     "$ref": "#/components/schemas/EvidenceWriteStatusEnum"
+    },
+    "expiry_date": {
+     "type": "string",
+     "format": "date",
+     "nullable": true
+    },
+    "folder": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "filtering_labels": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Labels"
+     },
+     "title": "Labels"
+    }
+   },
+   "required": [
+    "created_at",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "EvidenceRevisionWrite": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid",
+     "readOnly": true
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time",
+     "readOnly": true
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time",
+     "readOnly": true
+    },
+    "version": {
+     "type": "integer",
+     "readOnly": true,
+     "title": "Version number"
+    },
+    "attachment": {
+     "type": "string",
+     "format": "uri",
+     "nullable": true
+    },
+    "attachment_hash": {
+     "type": "string",
+     "nullable": true,
+     "title": "Attachment SHA256 Hash",
+     "description": "SHA256 hash of the attachment file for integrity verification",
+     "maxLength": 64
+    },
+    "original_filename": {
+     "type": "string",
+     "title": "Original file name",
+     "description": "The name the file was uploaded with",
+     "maxLength": 255
+    },
+    "link": {
+     "nullable": true,
+     "oneOf": [
+      {
+       "type": "string",
+       "format": "uri",
+       "maxLength": 2048
+      },
+      {
+       "type": "string",
+       "maxLength": 0
+      }
+     ]
+    },
+    "observation": {
+     "type": "string",
+     "nullable": true
+    },
+    "review_status": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/ReviewStatusEnum"
+      }
+     ],
+     "readOnly": true
+    },
+    "reviewed_at": {
+     "type": "string",
+     "format": "date-time",
+     "readOnly": true,
+     "nullable": true
+    },
+    "review_comment": {
+     "type": "string",
+     "readOnly": true
+    },
+    "folder": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "evidence": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "task_node": {
+     "type": "string",
+     "format": "uuid",
+     "nullable": true
+    },
+    "uploaded_by": {
+     "type": "string",
+     "format": "uuid",
+     "readOnly": true,
+     "nullable": true
+    },
+    "reviewed_by": {
+     "type": "string",
+     "format": "uuid",
+     "readOnly": true,
+     "nullable": true
+    }
+   },
+   "required": [
+    "created_at",
+    "evidence",
+    "id",
+    "review_comment",
+    "review_status",
+    "reviewed_at",
+    "reviewed_by",
+    "updated_at",
+    "uploaded_by",
+    "version"
+   ]
+  },
+  "EvidenceWriteStatusEnum": {
+   "enum": [
+    "draft",
+    "missing",
+    "in_review",
+    "approved",
+    "rejected",
+    "expired"
+   ],
+   "type": "string",
+   "description": "* `draft` - Draft\n* `missing` - Missing\n* `in_review` - In review\n* `approved` - Approved\n* `rejected` - Rejected\n* `expired` - Expired"
+  },
+  "ReviewStatusEnum": {
+   "enum": [
+    "pending",
+    "approved",
+    "rejected"
+   ],
+   "type": "string",
+   "description": "* `pending` - Pending\n* `approved` - Approved\n* `rejected` - Rejected"
+  },
+  "Status436Enum": {
+   "enum": [
+    "to_do",
+    "in_progress",
+    "on_hold",
+    "active",
+    "degraded",
+    "deprecated",
+    "--"
+   ],
+   "type": "string",
+   "description": "* `to_do` - To do\n* `in_progress` - In progress\n* `on_hold` - On hold\n* `active` - Active\n* `degraded` - Degraded\n* `deprecated` - Deprecated\n* `--` - Undefined"
+  },
+  "BlankEnum": {
+   "enum": [
+    ""
+   ]
+  }
+ }
+}
