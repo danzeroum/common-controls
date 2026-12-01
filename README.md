@@ -38,6 +38,11 @@ exigem artefatos do projeto (`source: project`). Um check é um **fato técnico*
 requisito normativo, e `passed` num check não é conformidade. Veja `docs/ADR-005-pse-021-common-controls.md`
 e `docs/generated/control-coverage.md`.
 
+## OSCAL
+
+`ci/oscal_assessment_results.py` converte o evidence-bundle da pse-suite (+ evidência do projeto) em **OSCAL
+Assessment Results 1.1.3**, validado contra o esquema oficial vendorizado. Ver `docs/OSCAL_ASSESSMENT_RESULTS.md`.
+
 ## Convenções de segurança
 
 - Ausência, erro, expiração ou incompatibilidade de evidência resulta em `not_satisfied`.
