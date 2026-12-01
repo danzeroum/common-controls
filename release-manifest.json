@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:13a7dd6031b9881f6a1693b7fe66c6a6fac23f0402e3c75ace0946ff58885b1c",
+  "content_root": "sha256:3bd07ccbac9300e6db0ac602d580ceb7207d9adcaaed95fa718411239dd6272c",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -20,7 +20,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b1264fac77ddda5681de93ae76831ad0668f8801a3d0f0bd75f524bd65273c88"
+      "sha256": "db2395fb4be12a67170cfb732f519a5699762ca42d5da0b315531fbdd8f8339e"
     },
     {
       "path": "VERSION",

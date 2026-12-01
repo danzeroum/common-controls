@@ -30,6 +30,14 @@ Suites emitem fatos técnicos por IDs próprios, por exemplo `PSE-DEP-INVENTORY-
 
 `CTRL-DEP-001` estabelece governança de dependências e vulnerabilidades. Ele exige prova positiva de inventário consistente, varredura de vulnerabilidades e inventário local validado no projeto consumidor.
 
+## Controles sobre a pse-suite 0.21.0
+
+Além do `CTRL-DEP-001`, o catálogo tem 19 controles (`CTRL-INV-001` … `CTRL-DEV-001`) que agrupam os
+58 checks da pse-suite 0.21.0 (cada check em exatamente um controle) e, onde o fato é organizacional,
+exigem artefatos do projeto (`source: project`). Um check é um **fato técnico**: nenhum controle daqui é
+requisito normativo, e `passed` num check não é conformidade. Veja `docs/ADR-005-pse-021-common-controls.md`
+e `docs/generated/control-coverage.md`.
+
 ## Convenções de segurança
 
 - Ausência, erro, expiração ou incompatibilidade de evidência resulta em `not_satisfied`.
