@@ -1,0 +1,264 @@
+# Perfil owasp — GERADO por ci/generate_profiles.py; não editar à mão.
+# Corrija profiles/_source/ e regenere. coverage: technical-partial | none.
+# NUNCA é conformidade: toda ligação exige revisão humana.
+profile:
+  id: owasp
+  framework: OWASP — API Security Top 10 (2023), Top 10 (2021), LLM Top 10
+  status: staging — sugestão de analista, a revisar
+  source:
+    analyst_suggestion: profiles/_source/analyst-suggestion.yaml
+    universe: profiles/_source/universe-owasp.yaml
+    suite_basis:
+      id: pse-suite
+      version: 0.21.0
+      commit: 91a937fdf586d8f13142b486eea032bec1c46fa1
+  titles: nomes curtos em redacao propria, NAO verificados; o ID e a referencia
+  universe:
+    versions:
+      api: '2023'
+      top10: '2021'
+      llm: 'v1.1 (numeracao implicita nas citacoes do catalogo: LLM01 injecao de prompt, LLM02 saida insegura;
+        conferir — a lista 2025 renumera)'
+    enumerated: false
+  assessment_policy:
+    max_coverage: technical-partial
+    requires_human_review: true
+    satisfying_status:
+    - passed
+    states_carried_unchanged:
+    - failed
+    - skipped
+    - errored
+    - not_assessed
+    - auditado_parcial
+    - fora_de_alcance
+    rule: Ausência de achado não é conformidade. Só `passed` satisfaz evidência de um controle comum;
+      indeterminado (errored), pulado, não avaliado, AUDITADO PARCIAL e FORA DE ALCANCE devem chegar ao
+      item normativo como estão, nunca promovidos.
+    never:
+    - conformidade
+    - certificação
+    - percentual de conformidade
+  items:
+  - id: A01
+    title: Controle de acesso quebrado
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: A02
+    title: Falhas criptográficas
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: A03
+    title: Injeção
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: A04
+    title: Design inseguro
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: A05
+    title: Configuração incorreta de segurança
+    list: top10
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-SEC-001
+    via_checks:
+    - S-17
+  - id: A06
+    title: Componentes vulneráveis e desatualizados
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: A07
+    title: Falhas de identificação e autenticação
+    list: top10
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-SEC-001
+    via_checks:
+    - S-09
+  - id: A08
+    title: Falhas de integridade de software e dados
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: A09
+    title: Falhas de registro e monitoramento
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: A10
+    title: SSRF
+    list: top10
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API1
+    title: BOLA — autorização por objeto
+    list: api
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ACC-001
+    via_checks:
+    - S-01
+  - id: API2
+    title: Autenticação quebrada
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API3
+    title: Autorização por propriedade de objeto
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API4
+    title: Consumo irrestrito de recursos
+    list: api
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-APP-001
+    via_checks:
+    - S-02
+  - id: API5
+    title: Autorização por função
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API6
+    title: Fluxos de negócio sensíveis sem proteção
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API7
+    title: SSRF
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API8
+    title: Configuração incorreta de segurança
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API9
+    title: Gestão inadequada de inventário
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: API10
+    title: Consumo inseguro de APIs
+    list: api
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM01
+    title: Injeção de prompt
+    list: llm
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    via_checks:
+    - S-10
+  - id: LLM02
+    title: Tratamento inseguro de saída
+    list: llm
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    via_checks:
+    - S-11
+  - id: LLM03
+    title: Envenenamento de dados de treino
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM04
+    title: Negação de serviço do modelo
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM05
+    title: Vulnerabilidades da cadeia de suprimentos
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM06
+    title: Divulgação de informação sensível
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM07
+    title: Design inseguro de plugins
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM08
+    title: Agência excessiva
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM09
+    title: Confiança excessiva
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: LLM10
+    title: Roubo de modelo
+    list: llm
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []

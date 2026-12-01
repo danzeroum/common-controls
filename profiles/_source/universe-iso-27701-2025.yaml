@@ -1,0 +1,13 @@
+universe:
+  framework: ISO/IEC 27701:2025 — Anexo A (numeracao do projeto ABNT em consulta nacional; conferir na
+    versao publicada)
+  size: 78
+  sections:
+    A.1: 31
+    A.2: 18
+    A.3: 29
+  enumerated: false
+  nota: O universo (IDs e titulos de todos os 78 itens) NAO foi fornecido nem verificado. So os itens
+    citados na sugestao do analista existem aqui, sem titulo. Os demais ficam como contagem, nao como
+    lista nominal.
+  items: []

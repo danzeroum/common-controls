@@ -1,0 +1,860 @@
+analyst_suggestion:
+  status: sugestao-de-analista-a-revisar
+  nota: 'ISO/NIST: tabela do analista (nao verificada contra as normas). LGPD e OWASP: extraidos de `base_legal`
+    do catalogo da pse-suite no commit abaixo (instantaneo). Tudo requer revisao humana.'
+  suite:
+    id: pse-suite
+    version: 0.21.0
+    commit: 91a937fdf586d8f13142b486eea032bec1c46fa1
+  checks:
+    P-01:
+      iso27001:
+      - '8.15'
+      - '8.11'
+      iso27701:
+      - A.3.25
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 46
+      owasp: []
+      base_legal_citada: LGPD Art. 46
+    P-02:
+      iso27001:
+      - '8.10'
+      iso27701:
+      - A.1.4.8
+      - A.1.4.9
+      nist_pf:
+      - CT.DM-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 15
+      - Art. 16
+      owasp: []
+      base_legal_citada: LGPD Art. 15-16
+    P-03:
+      iso27001:
+      - '8.10'
+      iso27701:
+      - A.1.3.7
+      - A.1.4.9
+      nist_pf:
+      - CT.DM-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 18 VI
+      owasp: []
+      base_legal_citada: LGPD Art. 18 VI
+    P-04:
+      iso27001:
+      - '5.9'
+      - '5.12'
+      iso27701:
+      - A.1.2.2
+      - A.1.2.3
+      - A.1.2.9
+      - A.3.5
+      nist_pf:
+      - ID.IM-P
+      nist_csf:
+      - ID.AM
+      lgpd:
+      - Art. 37
+      owasp: []
+      base_legal_citada: LGPD Art. 37
+    P-05:
+      iso27001:
+      - '8.26'
+      - '5.34'
+      iso27701:
+      - A.1.4.2
+      - A.1.4.5
+      nist_pf:
+      - CT.DM-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 6 III
+      owasp: []
+      base_legal_citada: LGPD Art. 6o III
+    P-06:
+      iso27001:
+      - '8.24'
+      - '8.11'
+      iso27701:
+      - A.3.26
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 46
+      owasp: []
+      base_legal_citada: LGPD Art. 46
+    P-07:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.4
+      - A.1.2.5
+      - A.1.3.5
+      nist_pf:
+      - CT.PO-P
+      nist_csf: []
+      lgpd:
+      - Art. 7
+      - Art. 8
+      owasp: []
+      base_legal_citada: LGPD Art. 7o-8o
+    P-08:
+      iso27001:
+      - '5.31'
+      - '5.34'
+      iso27701:
+      - A.1.2.3
+      nist_pf:
+      - GV.PO-P
+      nist_csf:
+      - GV.OC
+      lgpd:
+      - Art. 11
+      owasp: []
+      base_legal_citada: LGPD Art. 11
+    P-09:
+      iso27001:
+      - '8.11'
+      iso27701:
+      - A.1.4.6
+      nist_pf:
+      - CT.DP-P
+      nist_csf:
+      - PR.DS
+      lgpd: []
+      owasp: []
+      base_legal_citada: reidentificacao
+    P-10:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.3.9
+      - A.1.3.10
+      nist_pf:
+      - CT.DM-P
+      nist_csf: []
+      lgpd:
+      - Art. 18 V
+      owasp: []
+      base_legal_citada: LGPD Art. 18 V
+    P-11:
+      iso27001:
+      - '8.3'
+      - '8.26'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.AC-P
+      nist_csf:
+      - PR.AA
+      lgpd: []
+      owasp: []
+      base_legal_citada: profiling
+    P-13:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.4
+      - A.1.2.5
+      nist_pf:
+      - CT.PO-P
+      nist_csf: []
+      lgpd:
+      - Art. 7 V
+      - Art. 8 §1
+      owasp: []
+      base_legal_citada: LGPD Art. 7o V e Art. 8o §1o (consentimento inequivoco)
+    P-14:
+      iso27001:
+      - '8.12'
+      - '8.26'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 46
+      - Art. 6 VII
+      owasp: []
+      base_legal_citada: LGPD Art. 46 + Art. 6o VII (seguranca e prevencao)
+    P-15:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.2
+      - A.1.2.3
+      - A.1.4.3
+      nist_pf:
+      - CT.PO-P
+      nist_csf: []
+      lgpd:
+      - Art. 6 I
+      - Art. 6 III
+      owasp: []
+      base_legal_citada: LGPD Art. 6o I e III (finalidade e necessidade)
+    P-16:
+      iso27001:
+      - '5.9'
+      - '5.12'
+      iso27701:
+      - A.1.2.9
+      - A.1.4.8
+      nist_pf:
+      - ID.IM-P
+      nist_csf:
+      - ID.AM
+      lgpd:
+      - Art. 6 I
+      - Art. 6 V
+      - Art. 16
+      owasp: []
+      base_legal_citada: LGPD Art. 6o I e V + Art. 16 (finalidade, qualidade e eliminacao)
+    P-17:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.6
+      - A.1.4.3
+      nist_pf:
+      - ID.RA-P
+      nist_csf: []
+      lgpd:
+      - Art. 6 IX
+      - Art. 11
+      owasp: []
+      base_legal_citada: LGPD Art. 6o IX + Art. 11 (nao discriminacao)
+    P-18:
+      iso27001:
+      - '8.24'
+      iso27701:
+      - A.3.26
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 46
+      - Art. 11
+      owasp: []
+      base_legal_citada: LGPD Art. 46 + Art. 11 (dado sensivel)
+    P-19:
+      iso27001:
+      - '8.10'
+      - '8.24'
+      iso27701:
+      - A.1.3.7
+      - A.1.4.9
+      nist_pf:
+      - CT.DM-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 18 VI
+      - Art. 16
+      owasp: []
+      base_legal_citada: LGPD Art. 18 VI (eliminacao) + Art. 16
+    P-20:
+      iso27001:
+      - '8.11'
+      - '8.24'
+      iso27701:
+      - A.1.4.6
+      nist_pf:
+      - CT.DP-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 12
+      - Art. 6
+      owasp: []
+      base_legal_citada: LGPD Art. 12 (dado anonimizado) + Art. 6o
+    P-22:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.5
+      - A.1.3.4
+      nist_pf:
+      - CT.PO-P
+      nist_csf: []
+      lgpd:
+      - Art. 7 I
+      - Art. 8
+      owasp: []
+      base_legal_citada: LGPD Art. 7o I e Art. 8o (consentimento previo e especifico)
+    P-23:
+      iso27001:
+      - '5.14'
+      - '8.12'
+      iso27701:
+      - A.1.4.10
+      - A.3.7
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 46
+      - Art. 6 VII
+      owasp: []
+      base_legal_citada: LGPD Art. 46 + Art. 6o VII (seguranca e prevencao)
+    P-24:
+      iso27001:
+      - '8.12'
+      iso27701:
+      - A.1.4.2
+      - A.1.4.5
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 5 I
+      - Art. 6 III
+      owasp: []
+      base_legal_citada: LGPD Art. 5o I + Art. 6o III (minimizacao)
+    S-01:
+      iso27001:
+      - '5.15'
+      - '8.3'
+      - '8.26'
+      iso27701:
+      - A.3.9
+      - A.3.28
+      nist_pf:
+      - PR.AC-P
+      nist_csf:
+      - PR.AA
+      lgpd: []
+      owasp:
+      - API1
+      base_legal_citada: OWASP API1
+    S-02:
+      iso27001:
+      - '8.6'
+      - '8.12'
+      - '8.26'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.PT-P
+      nist_csf:
+      - PR.IR
+      lgpd: []
+      owasp:
+      - API4
+      base_legal_citada: OWASP API4
+    S-03:
+      iso27001:
+      - '8.12'
+      - '8.28'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 46
+      owasp: []
+      base_legal_citada: LGPD Art. 46
+    S-04:
+      iso27001:
+      - '5.19'
+      - '5.20'
+      - '5.21'
+      iso27701:
+      - A.1.2.7
+      - A.1.5.5
+      - A.3.10
+      nist_pf:
+      - ID.DE-P
+      nist_csf:
+      - GV.SC
+      lgpd:
+      - Art. 39
+      owasp: []
+      base_legal_citada: LGPD Art. 39
+    S-05:
+      iso27001:
+      - '5.14'
+      - '8.12'
+      iso27701:
+      - A.1.4.10
+      - A.3.7
+      nist_pf:
+      - PR.DS-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 6 III
+      owasp: []
+      base_legal_citada: LGPD Art. 6o III
+    S-06:
+      iso27001:
+      - '5.17'
+      - '8.28'
+      iso27701:
+      - A.3.23
+      nist_pf:
+      - PR.AC-P
+      nist_csf:
+      - PR.AA
+      lgpd:
+      - Art. 46
+      owasp: []
+      base_legal_citada: LGPD Art. 46
+    S-07:
+      iso27001:
+      - '8.15'
+      - '5.34'
+      iso27701:
+      - A.1.2.2
+      - A.1.4.3
+      - A.3.25
+      nist_pf:
+      - CT.DM-P
+      nist_csf:
+      - PR.PS
+      lgpd:
+      - Art. 37
+      owasp: []
+      base_legal_citada: LGPD Art. 37
+    S-08:
+      iso27001:
+      - '5.14'
+      - '5.31'
+      iso27701:
+      - A.1.5.2
+      - A.1.5.3
+      - A.1.5.4
+      nist_pf:
+      - ID.DE-P
+      nist_csf:
+      - GV.OC
+      lgpd:
+      - Art. 33
+      owasp: []
+      base_legal_citada: LGPD Art. 33
+    S-09:
+      iso27001:
+      - '5.17'
+      - '8.5'
+      iso27701:
+      - A.3.23
+      nist_pf:
+      - PR.AC-P
+      nist_csf:
+      - PR.AA
+      lgpd:
+      - Art. 46
+      owasp:
+      - A07
+      base_legal_citada: LGPD Art. 46 (seguranca) + OWASP A07
+    S-10:
+      iso27001:
+      - '8.26'
+      - '8.28'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.PT-P
+      nist_csf:
+      - PR.PS
+      lgpd:
+      - Art. 46
+      owasp:
+      - LLM01
+      base_legal_citada: LGPD Art. 46 (seguranca) + OWASP LLM01
+    S-11:
+      iso27001:
+      - '8.28'
+      iso27701:
+      - A.3.28
+      - A.3.29
+      nist_pf:
+      - PR.PT-P
+      nist_csf:
+      - PR.PS
+      lgpd:
+      - Art. 46
+      owasp:
+      - LLM02
+      base_legal_citada: LGPD Art. 46 (seguranca) + OWASP LLM02
+    S-12:
+      iso27001:
+      - '5.12'
+      - '5.13'
+      - '8.26'
+      iso27701:
+      - A.3.5
+      - A.3.6
+      nist_pf:
+      - ID.IM-P
+      nist_csf:
+      - ID.AM
+      lgpd:
+      - Art. 6 VI
+      - Art. 46
+      owasp: []
+      base_legal_citada: LGPD Art. 6o VI (transparencia) + Art. 46 (seguranca)
+    S-13:
+      iso27001:
+      - '8.9'
+      - '8.28'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.PT-P
+      nist_csf:
+      - PR.PS
+      lgpd:
+      - Art. 46
+      - Art. 6 VIII
+      owasp: []
+      base_legal_citada: LGPD Art. 46 (seguranca) + Art. 6o VIII (prevencao)
+    S-14:
+      iso27001:
+      - '8.31'
+      - '8.33'
+      - '8.11'
+      iso27701:
+      - A.3.31
+      nist_pf:
+      - CT.DP-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 46
+      - Art. 6 VIII
+      owasp: []
+      base_legal_citada: LGPD Art. 46 (seguranca) + Art. 6o VIII (prevencao)
+    S-15:
+      iso27001:
+      - '5.18'
+      - '8.2'
+      - '8.3'
+      iso27701:
+      - A.3.9
+      nist_pf:
+      - PR.AC-P
+      nist_csf:
+      - PR.AA
+      lgpd:
+      - Art. 46
+      - Art. 6 III
+      owasp: []
+      base_legal_citada: LGPD Art. 46 + Art. 6o III (minimizacao)
+    S-16:
+      iso27001:
+      - '5.14'
+      - '5.23'
+      iso27701:
+      - A.1.5.2
+      - A.1.5.3
+      nist_pf:
+      - ID.DE-P
+      nist_csf:
+      - GV.SC
+      lgpd:
+      - Art. 33
+      owasp: []
+      base_legal_citada: LGPD Art. 33 (transferencia internacional)
+    S-17:
+      iso27001:
+      - '8.5'
+      - '8.26'
+      iso27701:
+      - A.3.23
+      nist_pf:
+      - PR.AC-P
+      nist_csf:
+      - PR.AA
+      lgpd:
+      - Art. 46
+      owasp:
+      - A05
+      base_legal_citada: LGPD Art. 46 (seguranca) + OWASP A05
+    S-18:
+      iso27001:
+      - '5.19'
+      - '5.21'
+      iso27701:
+      - A.1.5.5
+      - A.3.10
+      nist_pf:
+      - ID.DE-P
+      nist_csf:
+      - GV.SC
+      lgpd:
+      - Art. 37
+      - Art. 39
+      - Art. 42
+      owasp: []
+      base_legal_citada: LGPD Art. 37 e 39 (registro e operador) + Art. 42
+    S-19:
+      iso27001:
+      - '8.9'
+      - '8.26'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.PT-P
+      nist_csf:
+      - PR.PS
+      lgpd:
+      - Art. 46
+      - Art. 6 VIII
+      owasp: []
+      base_legal_citada: LGPD Art. 46 (seguranca) + Art. 6o VIII (prevencao)
+    S-20:
+      iso27001:
+      - '5.17'
+      - '8.12'
+      iso27701:
+      - A.3.23
+      nist_pf:
+      - PR.AC-P
+      nist_csf:
+      - PR.AA
+      lgpd:
+      - Art. 46
+      owasp: []
+      base_legal_citada: LGPD Art. 46 (seguranca)
+    S-21:
+      iso27001:
+      - '8.4'
+      - '8.9'
+      iso27701:
+      - A.3.28
+      nist_pf:
+      - PR.PT-P
+      nist_csf:
+      - PR.PS
+      lgpd:
+      - Art. 46
+      owasp: []
+      base_legal_citada: LGPD Art. 46 (seguranca)
+    S-22:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.2
+      - A.1.2.3
+      nist_pf:
+      - CT.PO-P
+      nist_csf: []
+      lgpd:
+      - Art. 6 I
+      - Art. 7
+      owasp: []
+      base_legal_citada: LGPD Art. 6o I (finalidade) + Art. 7o (base legal)
+    E-00:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.3.11
+      nist_pf:
+      - ID.IM-P
+      nist_csf:
+      - ID.AM
+      lgpd: []
+      owasp: []
+      base_legal_citada: EbD-AI
+    E-01:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.3.4
+      - A.1.3.11
+      nist_pf:
+      - CM.AW-P
+      nist_csf: []
+      lgpd:
+      - Art. 20
+      owasp: []
+      base_legal_citada: LGPD Art. 20
+    E-02:
+      iso27001:
+      - '8.15'
+      iso27701:
+      - A.1.2.9
+      - A.1.3.11
+      nist_pf:
+      - CT.DM-P
+      nist_csf:
+      - PR.PS
+      lgpd:
+      - Art. 20
+      - Art. 37
+      owasp: []
+      base_legal_citada: LGPD Art. 20/37
+    E-03:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.3.6
+      - A.1.3.10
+      - A.1.3.11
+      nist_pf:
+      - CT.DM-P
+      nist_csf: []
+      lgpd:
+      - Art. 18
+      owasp: []
+      base_legal_citada: LGPD Art. 18
+    E-04:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.3.11
+      nist_pf:
+      - CT.PO-P
+      nist_csf: []
+      lgpd:
+      - Art. 20 §3
+      owasp: []
+      base_legal_citada: LGPD Art. 20 §3
+    E-05:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.6
+      - A.1.4.3
+      nist_pf:
+      - ID.RA-P
+      nist_csf:
+      - ID.RA
+      lgpd:
+      - Art. 6 IX
+      owasp: []
+      base_legal_citada: LGPD Art. 6o IX
+    E-06:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.2.6
+      - A.1.4.4
+      nist_pf:
+      - ID.RA-P
+      nist_csf:
+      - ID.RA
+      lgpd: []
+      owasp: []
+      base_legal_citada: nao-discriminacao
+    E-07:
+      iso27001:
+      - '5.37'
+      iso27701:
+      - A.1.2.6
+      - A.1.2.9
+      nist_pf:
+      - CM.AW-P
+      nist_csf:
+      - ID.AM
+      lgpd:
+      - Art. 20
+      owasp: []
+      base_legal_citada: EbD-AI / LGPD Art. 20
+    E-08:
+      iso27001:
+      - '5.9'
+      iso27701:
+      - A.1.2.9
+      - A.1.5.5
+      nist_pf:
+      - ID.IM-P
+      nist_csf:
+      - ID.AM
+      lgpd:
+      - Art. 37
+      owasp: []
+      base_legal_citada: rastreabilidade (LGPD Art. 37)
+    E-09:
+      iso27001:
+      - '5.29'
+      - '5.30'
+      iso27701:
+      - A.3.12
+      nist_pf:
+      - PR.PT-P
+      nist_csf:
+      - RS.MI
+      lgpd: []
+      owasp: []
+      base_legal_citada: controle humano
+    E-10:
+      iso27001:
+      - '5.34'
+      iso27701:
+      - A.1.4.4
+      nist_pf:
+      - ID.RA-P
+      nist_csf: []
+      lgpd: []
+      owasp: []
+      base_legal_citada: robustez
+    E-11:
+      iso27001:
+      - '5.14'
+      - '5.20'
+      - '8.11'
+      - '8.12'
+      iso27701:
+      - A.1.2.7
+      - A.1.4.2
+      - A.1.4.10
+      nist_pf:
+      - ID.DE-P
+      nist_csf:
+      - GV.SC
+      lgpd:
+      - Art. 46
+      - Art. 42
+      owasp: []
+      base_legal_citada: LGPD Art. 46 + Art. 42 (responsabilidade solidaria)
+    E-12:
+      iso27001:
+      - '8.11'
+      iso27701:
+      - A.1.4.6
+      nist_pf:
+      - CT.DP-P
+      nist_csf:
+      - PR.DS
+      lgpd:
+      - Art. 12
+      - Art. 42
+      owasp: []
+      base_legal_citada: LGPD Art. 12 + Art. 42 (responsabilidade solidaria)
+    E-13:
+      iso27001:
+      - '5.21'
+      - '8.30'
+      iso27701:
+      - A.1.5.5
+      - A.3.10
+      nist_pf:
+      - ID.DE-P
+      nist_csf:
+      - GV.SC
+      lgpd:
+      - Art. 39
+      - Art. 42
+      owasp: []
+      base_legal_citada: LGPD Art. 39 + Art. 42 (responsabilidade solidaria)

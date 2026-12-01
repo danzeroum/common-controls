@@ -2,13 +2,13 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:3bd07ccbac9300e6db0ac602d580ceb7207d9adcaaed95fa718411239dd6272c",
+  "content_root": "sha256:a8aea7a25e0b9200f8c099da3d2956e7cb3f6db2b4c71c7f138baa870a530ca5",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
     {
       "path": ".github/workflows/validate.yml",
-      "sha256": "8abfeb8b30d8a1d699bd280fa89faffeaae2a86fb221b94d81629388f9aa3bc3"
+      "sha256": "4c67133b0f8c1249d52fd35c4a3925701309a1dfa8afdda82bda1a8a797ec756"
     },
     {
       "path": ".gitignore",
@@ -39,6 +39,14 @@
       "sha256": "5bba8558076c4b06e54c0e71edaaa155dfa3b9275bb1676479a5155fdaa156b8"
     },
     {
+      "path": "ci/generate_profile_coverage.py",
+      "sha256": "04964a23bf862c825a773bf3313388c86b419bb0c0c8818bb5545fdcc2c0f2ae"
+    },
+    {
+      "path": "ci/generate_profiles.py",
+      "sha256": "3f5bdd95418440865ed4cb86c03aaf2f92b5becc4042343d96fd36624504b0c7"
+    },
+    {
       "path": "ci/lib/control_assessment_builder.py",
       "sha256": "208c7e03d7f562e17a45c047d55e6661f37e9f8856f959db4598cad7924d8225"
     },
@@ -61,6 +69,10 @@
     {
       "path": "ci/validate_evidence_contract_draft.py",
       "sha256": "518e58aea7ccf387e4b2c4c543cf8c66ea82e801693b7941186738f18c75220b"
+    },
+    {
+      "path": "ci/validate_profiles.py",
+      "sha256": "05e56c0d7d2b41a4bb9cccaa5ba400850d7b5d418439ee8fc4936adfc57214c8"
     },
     {
       "path": "ci/validate_suite_compatibility.py",
@@ -251,12 +263,72 @@
       "sha256": "ff1af973a205a5c6d89bbb1d203f8cc8bad74b6d09a6fb590991ef6cd6b3e0b2"
     },
     {
+      "path": "docs/generated/profile-coverage.md",
+      "sha256": "eacdef8d1a727a4ecc73d473e513b621d0de9f1b9516e54cca1a798f79abdb2b"
+    },
+    {
       "path": "mappings/pse-suite.yaml",
       "sha256": "44ec78439afbb02ed191cab4ec11c70f49253d9cc326ec88ccab99275b10dd0c"
     },
     {
       "path": "policies/evidence-evaluation.md",
       "sha256": "8c2e7bfa27a1b477eb1cc5f286964e17783732d7777649b2dcfb724ec4e04017"
+    },
+    {
+      "path": "profiles/README.md",
+      "sha256": "dbd57d0e9c6a7befaf12421b43674b8a6b1237ad49d566b37f4450602b384706"
+    },
+    {
+      "path": "profiles/_source/analyst-suggestion.yaml",
+      "sha256": "fc03a881cce267eae43b0ce8f5a2e567b10cb9fe847063650bf9c6d46dc0f6ab"
+    },
+    {
+      "path": "profiles/_source/universe-iso-27001-2022.yaml",
+      "sha256": "a74f933d777b2d7c63c976750a1c3b52995a15dd7dc90881abfe7ef8395a4bc7"
+    },
+    {
+      "path": "profiles/_source/universe-iso-27701-2025.yaml",
+      "sha256": "17a5a9d57056747110971f5d2c4bfcd02988a16a4cae072749fcc7a22a6e5960"
+    },
+    {
+      "path": "profiles/_source/universe-lgpd.yaml",
+      "sha256": "23166d0fd42c05e31370feaa0cd9d94b6570d3202d8fa200add0286a10cc25c8"
+    },
+    {
+      "path": "profiles/_source/universe-nist-csf-2.0.yaml",
+      "sha256": "9ab03c2ab2800ba8673886251d1633b44c1edc3211bd3dce650b18674127c9e8"
+    },
+    {
+      "path": "profiles/_source/universe-nist-privacy-framework-1.0.yaml",
+      "sha256": "3d37d38e19b3e3ec1409d429efcc62332a0f362363bbe48a2e4fc133abd2d815"
+    },
+    {
+      "path": "profiles/_source/universe-owasp.yaml",
+      "sha256": "04ca3d00e277035d4c9ff3bd5d82b1d3678c0ab6ecd68ecf2ea831d70e94f703"
+    },
+    {
+      "path": "profiles/iso-27001-2022.yaml",
+      "sha256": "aae29061d376b4b4ce7c5161f74047c309d642eb4b4048b3cee7638907d2338b"
+    },
+    {
+      "path": "profiles/iso-27701-2025.yaml",
+      "sha256": "349c446499fa0d87ca7ce581d53b02a479f7a00cf4d84277cc38dfeb82aed4d9"
+    },
+    {
+      "path": "profiles/lgpd.yaml",
+      "sha256": "5350d9cc91ab1a9f8cba1af11c8fa7fcf4b8cb2d6b96005b112d29cf2cf9b99a"
+    },
+    {
+      "path": "profiles/nist-csf-2.0.yaml",
+      "sha256": "5c4a5973fcae5dabd900bdce2c588c2c3ede96f15d6982677fd64e6d6ddf3ef3"
+    },
+    {
+      "path": "profiles/nist-privacy-framework-1.0.yaml",
+      "sha256": "f4d88b43ed27cbf158d6ca864747f1bcb8e7207c726ffd8f5fc62c11b004d326"
+    },
+    {
+      "path": "profiles/owasp.yaml",
+      "sha256": "d6712a9109443b93cfe2a9e6c2ef7e52bf7ba48923502606dbbaa9241ce99a6e"
     },
     {
       "path": "pyproject.toml",
@@ -297,6 +369,10 @@
     {
       "path": "schemas/laudo-pse-1.0.schema.json",
       "sha256": "ad530cf1bd050bcf63b6cfb5f8d90fe2db326939fb78dad6f65513b03c401143"
+    },
+    {
+      "path": "schemas/profile.schema.json",
+      "sha256": "8e8ce5118e9697ccb31d19d3c474673172bcd69a4d267f32b09eefc162bf7283"
     },
     {
       "path": "schemas/suite-capabilities.schema.json",
@@ -525,6 +601,10 @@
     {
       "path": "tests/test_normalize_pse_evidence_bundle.py",
       "sha256": "36cead52dde12aa71df87e869953b54e47731ec8c7fca7442c5c787706604365"
+    },
+    {
+      "path": "tests/test_profiles.py",
+      "sha256": "e4d3f4e6d09a726cfd2c47574b5e12ae9769567235e1ead35058941f23d69080"
     },
     {
       "path": "tests/test_pse_021_controls.py",

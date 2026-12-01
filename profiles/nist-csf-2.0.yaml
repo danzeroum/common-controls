@@ -1,0 +1,241 @@
+# Perfil nist-csf-2.0 — GERADO por ci/generate_profiles.py; não editar à mão.
+# Corrija profiles/_source/ e regenere. coverage: technical-partial | none.
+# NUNCA é conformidade: toda ligação exige revisão humana.
+profile:
+  id: nist-csf-2.0
+  framework: NIST CSF 2.0 — categorias
+  status: staging — sugestão de analista, a revisar
+  source:
+    analyst_suggestion: profiles/_source/analyst-suggestion.yaml
+    universe: profiles/_source/universe-nist-csf-2.0.yaml
+    suite_basis:
+      id: pse-suite
+      version: 0.21.0
+      commit: 91a937fdf586d8f13142b486eea032bec1c46fa1
+  titles: redacao propria, curta, NAO verificada contra a publicacao; o ID e a referencia
+  universe:
+    size: 22
+    enumerated: true
+  assessment_policy:
+    max_coverage: technical-partial
+    requires_human_review: true
+    satisfying_status:
+    - passed
+    states_carried_unchanged:
+    - failed
+    - skipped
+    - errored
+    - not_assessed
+    - auditado_parcial
+    - fora_de_alcance
+    rule: Ausência de achado não é conformidade. Só `passed` satisfaz evidência de um controle comum;
+      indeterminado (errored), pulado, não avaliado, AUDITADO PARCIAL e FORA DE ALCANCE devem chegar ao
+      item normativo como estão, nunca promovidos.
+    never:
+    - conformidade
+    - certificação
+    - percentual de conformidade
+  items:
+  - id: DE.AE
+    title: Análise de eventos adversos
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: DE.CM
+    title: Monitoramento contínuo
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: GV.OC
+    title: Contexto organizacional
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-BAS-001
+    - CTRL-XFR-001
+    via_checks:
+    - P-08
+    - S-08
+  - id: GV.OV
+    title: Supervisão
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: GV.PO
+    title: Política
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: GV.RM
+    title: Estratégia de gestão de risco
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: GV.RR
+    title: Papéis, responsabilidades e autoridades
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: GV.SC
+    title: Gestão de risco da cadeia de suprimentos
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-TPR-001
+    - CTRL-XFR-001
+    via_checks:
+    - S-04
+    - S-16
+    - S-18
+    - E-11
+    - E-13
+  - id: ID.AM
+    title: Gestão de ativos
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-AIE-001
+    - CTRL-INV-001
+    via_checks:
+    - P-04
+    - P-16
+    - S-12
+    - E-00
+    - E-07
+    - E-08
+  - id: ID.IM
+    title: Melhoria
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: ID.RA
+    title: Avaliação de risco
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    via_checks:
+    - E-05
+    - E-06
+  - id: PR.AA
+    title: Identidade, autenticação e controle de acesso
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ACC-001
+    - CTRL-SEC-001
+    via_checks:
+    - P-11
+    - S-01
+    - S-06
+    - S-09
+    - S-15
+    - S-17
+    - S-20
+  - id: PR.AT
+    title: Conscientização e treinamento
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: PR.DS
+    title: Segurança dos dados
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ANO-001
+    - CTRL-APP-001
+    - CTRL-CRY-001
+    - CTRL-DEV-001
+    - CTRL-LOG-001
+    - CTRL-MIN-001
+    - CTRL-RET-001
+    via_checks:
+    - P-01
+    - P-02
+    - P-03
+    - P-05
+    - P-06
+    - P-09
+    - P-14
+    - P-18
+    - P-19
+    - P-20
+    - P-23
+    - P-24
+    - S-03
+    - S-05
+    - S-14
+    - E-12
+  - id: PR.IR
+    title: Resiliência da infraestrutura
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-APP-001
+    via_checks:
+    - S-02
+  - id: PR.PS
+    title: Segurança de plataforma
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-AIS-001
+    - CTRL-APP-001
+    - CTRL-FIN-001
+    via_checks:
+    - S-07
+    - S-10
+    - S-11
+    - S-13
+    - S-19
+    - S-21
+    - E-02
+  - id: RC.CO
+    title: Comunicação da recuperação
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: RC.RP
+    title: Execução do plano de recuperação
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: RS.AN
+    title: Análise de incidentes
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: RS.CO
+    title: Comunicação da resposta
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: RS.MA
+    title: Gestão de incidentes
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: RS.MI
+    title: Mitigação de incidentes
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    via_checks:
+    - E-09

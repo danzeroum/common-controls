@@ -1,0 +1,41 @@
+universe:
+  framework: NIST Privacy Framework 1.0 — categorias
+  size: 18
+  titles: redacao propria, curta, NAO verificada contra a publicacao; o ID e a referencia
+  items:
+  - id: ID.IM-P
+    title: Inventário e mapeamento
+  - id: ID.BE-P
+    title: Ambiente de negócio
+  - id: ID.RA-P
+    title: Avaliação de risco
+  - id: ID.DE-P
+    title: Risco do ecossistema de tratamento
+  - id: GV.PO-P
+    title: Políticas e processos de governança
+  - id: GV.RM-P
+    title: Estratégia de gestão de risco
+  - id: GV.AT-P
+    title: Conscientização e treinamento
+  - id: GV.MT-P
+    title: Monitoramento e revisão
+  - id: CT.PO-P
+    title: Políticas de tratamento de dados
+  - id: CT.DM-P
+    title: Gestão do tratamento de dados
+  - id: CT.DP-P
+    title: Tratamento dissociado
+  - id: CM.PO-P
+    title: Políticas de comunicação
+  - id: CM.AW-P
+    title: Conscientização sobre o tratamento
+  - id: PR.PO-P
+    title: Políticas de proteção de dados
+  - id: PR.AC-P
+    title: Identidade, autenticação e controle de acesso
+  - id: PR.DS-P
+    title: Segurança dos dados
+  - id: PR.MA-P
+    title: Manutenção
+  - id: PR.PT-P
+    title: Tecnologia de proteção

@@ -1,0 +1,434 @@
+# Perfil iso-27701-2025 — GERADO por ci/generate_profiles.py; não editar à mão.
+# Corrija profiles/_source/ e regenere. coverage: technical-partial | none.
+# NUNCA é conformidade: toda ligação exige revisão humana.
+profile:
+  id: iso-27701-2025
+  framework: ISO/IEC 27701:2025 — Anexo A (numeracao do projeto ABNT em consulta nacional; conferir na
+    versao publicada)
+  status: staging — sugestão de analista, a revisar
+  source:
+    analyst_suggestion: profiles/_source/analyst-suggestion.yaml
+    universe: profiles/_source/universe-iso-27701-2025.yaml
+    suite_basis:
+      id: pse-suite
+      version: 0.21.0
+      commit: 91a937fdf586d8f13142b486eea032bec1c46fa1
+  titles: null
+  universe:
+    size: 78
+    sections:
+      A.1: 31
+      A.2: 18
+      A.3: 29
+    enumerated: false
+    nota: O universo (IDs e titulos de todos os 78 itens) NAO foi fornecido nem verificado. So os itens
+      citados na sugestao do analista existem aqui, sem titulo. Os demais ficam como contagem, nao como
+      lista nominal.
+  assessment_policy:
+    max_coverage: technical-partial
+    requires_human_review: true
+    satisfying_status:
+    - passed
+    states_carried_unchanged:
+    - failed
+    - skipped
+    - errored
+    - not_assessed
+    - auditado_parcial
+    - fora_de_alcance
+    rule: Ausência de achado não é conformidade. Só `passed` satisfaz evidência de um controle comum;
+      indeterminado (errored), pulado, não avaliado, AUDITADO PARCIAL e FORA DE ALCANCE devem chegar ao
+      item normativo como estão, nunca promovidos.
+    never:
+    - conformidade
+    - certificação
+    - percentual de conformidade
+  items:
+  - id: A.1.2.2
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-BAS-001
+    - CTRL-FIN-001
+    - CTRL-INV-001
+    via_checks:
+    - P-04
+    - P-15
+    - S-07
+    - S-22
+  - id: A.1.2.3
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-BAS-001
+    - CTRL-INV-001
+    via_checks:
+    - P-04
+    - P-08
+    - P-15
+    - S-22
+  - id: A.1.2.4
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CON-001
+    via_checks:
+    - P-07
+    - P-13
+  - id: A.1.2.5
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CON-001
+    via_checks:
+    - P-07
+    - P-13
+    - P-22
+  - id: A.1.2.6
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    via_checks:
+    - P-17
+    - E-05
+    - E-06
+    - E-07
+  - id: A.1.2.7
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-TPR-001
+    via_checks:
+    - S-04
+    - E-11
+  - id: A.1.2.9
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-AIE-001
+    - CTRL-INV-001
+    via_checks:
+    - P-04
+    - P-16
+    - E-02
+    - E-07
+    - E-08
+  - id: A.1.3.4
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-CON-001
+    via_checks:
+    - P-22
+    - E-01
+  - id: A.1.3.5
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CON-001
+    via_checks:
+    - P-07
+  - id: A.1.3.6
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    via_checks:
+    - E-03
+  - id: A.1.3.7
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-RET-001
+    via_checks:
+    - P-03
+    - P-19
+  - id: A.1.3.9
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-TIT-001
+    via_checks:
+    - P-10
+  - id: A.1.3.10
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-TIT-001
+    via_checks:
+    - P-10
+    - E-03
+  - id: A.1.3.11
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    via_checks:
+    - E-00
+    - E-01
+    - E-02
+    - E-03
+    - E-04
+  - id: A.1.4.2
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-MIN-001
+    via_checks:
+    - P-05
+    - P-24
+    - E-11
+  - id: A.1.4.3
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    - CTRL-AIS-001
+    - CTRL-FIN-001
+    via_checks:
+    - P-15
+    - P-17
+    - S-07
+    - E-05
+  - id: A.1.4.4
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    via_checks:
+    - E-06
+    - E-10
+  - id: A.1.4.5
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-MIN-001
+    via_checks:
+    - P-05
+    - P-24
+  - id: A.1.4.6
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ANO-001
+    via_checks:
+    - P-09
+    - P-20
+    - E-12
+  - id: A.1.4.8
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-INV-001
+    - CTRL-RET-001
+    via_checks:
+    - P-02
+    - P-16
+  - id: A.1.4.9
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-RET-001
+    via_checks:
+    - P-02
+    - P-03
+    - P-19
+  - id: A.1.4.10
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-APP-001
+    - CTRL-MIN-001
+    via_checks:
+    - P-23
+    - S-05
+    - E-11
+  - id: A.1.5.2
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-XFR-001
+    via_checks:
+    - S-08
+    - S-16
+  - id: A.1.5.3
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-XFR-001
+    via_checks:
+    - S-08
+    - S-16
+  - id: A.1.5.4
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-XFR-001
+    via_checks:
+    - S-08
+  - id: A.1.5.5
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-INV-001
+    - CTRL-TPR-001
+    via_checks:
+    - S-04
+    - S-18
+    - E-08
+    - E-13
+  - id: A.3.5
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-INV-001
+    via_checks:
+    - P-04
+    - S-12
+  - id: A.3.6
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-INV-001
+    via_checks:
+    - S-12
+  - id: A.3.7
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-APP-001
+    - CTRL-MIN-001
+    via_checks:
+    - P-23
+    - S-05
+  - id: A.3.9
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ACC-001
+    via_checks:
+    - S-01
+    - S-15
+  - id: A.3.10
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-TPR-001
+    via_checks:
+    - S-04
+    - S-18
+    - E-13
+  - id: A.3.12
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    via_checks:
+    - E-09
+  - id: A.3.23
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-SEC-001
+    via_checks:
+    - S-06
+    - S-09
+    - S-17
+    - S-20
+  - id: A.3.25
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-FIN-001
+    - CTRL-LOG-001
+    via_checks:
+    - P-01
+    - S-07
+  - id: A.3.26
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-CRY-001
+    via_checks:
+    - P-06
+    - P-18
+  - id: A.3.28
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ACC-001
+    - CTRL-AIS-001
+    - CTRL-APP-001
+    - CTRL-LOG-001
+    via_checks:
+    - P-11
+    - P-14
+    - S-01
+    - S-02
+    - S-03
+    - S-10
+    - S-11
+    - S-13
+    - S-19
+    - S-21
+  - id: A.3.29
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    via_checks:
+    - S-11
+  - id: A.3.31
+    title: null
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-DEV-001
+    via_checks:
+    - S-14

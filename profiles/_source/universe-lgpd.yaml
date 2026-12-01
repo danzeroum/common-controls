@@ -1,0 +1,62 @@
+universe:
+  framework: LGPD (Lei 13.709/2018) — artigos citados em base_legal da pse-suite
+  size: null
+  nota: 'universo NAO enumerado: so os artigos ja presentes em base_legal; coverage none nao se aplica'
+  titles: redacao propria, curta; o numero do artigo e a referencia
+  items:
+  - id: Art. 5 I
+    title: Definição de dado pessoal
+  - id: Art. 6
+    title: Princípios (geral)
+  - id: Art. 6 I
+    title: Finalidade
+  - id: Art. 6 III
+    title: Necessidade (minimização)
+  - id: Art. 6 IX
+    title: Não discriminação
+  - id: Art. 6 V
+    title: Qualidade dos dados
+  - id: Art. 6 VI
+    title: Transparência
+  - id: Art. 6 VII
+    title: Segurança (como citado no catálogo)
+  - id: Art. 6 VIII
+    title: Prevenção
+  - id: Art. 7
+    title: Bases legais
+  - id: Art. 7 I
+    title: Consentimento como base legal
+  - id: Art. 7 V
+    title: Execução de contrato (como citado no catálogo)
+  - id: Art. 8
+    title: Consentimento — forma e requisitos
+  - id: Art. 8 §1
+    title: Consentimento — destaque em cláusula
+  - id: Art. 11
+    title: Dados sensíveis
+  - id: Art. 12
+    title: Dado anonimizado
+  - id: Art. 15
+    title: Término do tratamento
+  - id: Art. 16
+    title: Eliminação após o término
+  - id: Art. 18
+    title: Direitos do titular
+  - id: Art. 18 V
+    title: Portabilidade
+  - id: Art. 18 VI
+    title: Eliminação de dados tratados com consentimento
+  - id: Art. 20
+    title: Decisões automatizadas
+  - id: Art. 20 §3
+    title: Revisão de decisões automatizadas (como citado)
+  - id: Art. 33
+    title: Transferência internacional
+  - id: Art. 37
+    title: Registro das operações de tratamento
+  - id: Art. 39
+    title: Instruções ao operador
+  - id: Art. 42
+    title: Responsabilidade e ressarcimento
+  - id: Art. 46
+    title: Medidas de segurança

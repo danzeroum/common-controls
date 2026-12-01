@@ -1,0 +1,49 @@
+universe:
+  framework: NIST CSF 2.0 — categorias
+  size: 22
+  titles: redacao propria, curta, NAO verificada contra a publicacao; o ID e a referencia
+  items:
+  - id: GV.OC
+    title: Contexto organizacional
+  - id: GV.RM
+    title: Estratégia de gestão de risco
+  - id: GV.RR
+    title: Papéis, responsabilidades e autoridades
+  - id: GV.PO
+    title: Política
+  - id: GV.OV
+    title: Supervisão
+  - id: GV.SC
+    title: Gestão de risco da cadeia de suprimentos
+  - id: ID.AM
+    title: Gestão de ativos
+  - id: ID.RA
+    title: Avaliação de risco
+  - id: ID.IM
+    title: Melhoria
+  - id: PR.AA
+    title: Identidade, autenticação e controle de acesso
+  - id: PR.AT
+    title: Conscientização e treinamento
+  - id: PR.DS
+    title: Segurança dos dados
+  - id: PR.PS
+    title: Segurança de plataforma
+  - id: PR.IR
+    title: Resiliência da infraestrutura
+  - id: DE.CM
+    title: Monitoramento contínuo
+  - id: DE.AE
+    title: Análise de eventos adversos
+  - id: RS.MA
+    title: Gestão de incidentes
+  - id: RS.AN
+    title: Análise de incidentes
+  - id: RS.CO
+    title: Comunicação da resposta
+  - id: RS.MI
+    title: Mitigação de incidentes
+  - id: RC.RP
+    title: Execução do plano de recuperação
+  - id: RC.CO
+    title: Comunicação da recuperação

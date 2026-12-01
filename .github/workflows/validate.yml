@@ -153,6 +153,45 @@ jobs:
           printf '%s\n' "$code" > reports/generate_control_coverage.exitcode
           exit "$code"
 
+      - name: Validate profiles
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          set +e
+
+          python ci/validate_profiles.py 2>&1 | tee reports/validate_profiles.log
+          code=${PIPESTATUS[0]}
+
+          printf '%s\n' "$code" > reports/validate_profiles.exitcode
+          exit "$code"
+
+      - name: Check generated profiles
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          set +e
+
+          python ci/generate_profiles.py --check 2>&1 | tee reports/generate_profiles.log
+          code=${PIPESTATUS[0]}
+
+          printf '%s\n' "$code" > reports/generate_profiles.exitcode
+          exit "$code"
+
+      - name: Check profile coverage report
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          set +e
+
+          python ci/generate_profile_coverage.py --check 2>&1 | tee reports/generate_profile_coverage.log
+          code=${PIPESTATUS[0]}
+
+          printf '%s\n' "$code" > reports/generate_profile_coverage.exitcode
+          exit "$code"
+
       - name: Generate gate summary
         if: always()
         run: |
@@ -169,6 +208,9 @@ jobs:
               'verify_delivery_package',
               'run_catalog_mutations',
               'generate_control_coverage',
+              'validate_profiles',
+              'generate_profiles',
+              'generate_profile_coverage',
           ]
           found_gates = set()
           for f in sorted(glob.glob('reports/*.exitcode')):

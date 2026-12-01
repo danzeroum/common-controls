@@ -1,0 +1,233 @@
+# Perfil nist-privacy-framework-1.0 — GERADO por ci/generate_profiles.py; não editar à mão.
+# Corrija profiles/_source/ e regenere. coverage: technical-partial | none.
+# NUNCA é conformidade: toda ligação exige revisão humana.
+profile:
+  id: nist-privacy-framework-1.0
+  framework: NIST Privacy Framework 1.0 — categorias
+  status: staging — sugestão de analista, a revisar
+  source:
+    analyst_suggestion: profiles/_source/analyst-suggestion.yaml
+    universe: profiles/_source/universe-nist-privacy-framework-1.0.yaml
+    suite_basis:
+      id: pse-suite
+      version: 0.21.0
+      commit: 91a937fdf586d8f13142b486eea032bec1c46fa1
+  titles: redacao propria, curta, NAO verificada contra a publicacao; o ID e a referencia
+  universe:
+    size: 18
+    enumerated: true
+  assessment_policy:
+    max_coverage: technical-partial
+    requires_human_review: true
+    satisfying_status:
+    - passed
+    states_carried_unchanged:
+    - failed
+    - skipped
+    - errored
+    - not_assessed
+    - auditado_parcial
+    - fora_de_alcance
+    rule: Ausência de achado não é conformidade. Só `passed` satisfaz evidência de um controle comum;
+      indeterminado (errored), pulado, não avaliado, AUDITADO PARCIAL e FORA DE ALCANCE devem chegar ao
+      item normativo como estão, nunca promovidos.
+    never:
+    - conformidade
+    - certificação
+    - percentual de conformidade
+  items:
+  - id: CM.AW-P
+    title: Conscientização sobre o tratamento
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-AIE-001
+    via_checks:
+    - E-01
+    - E-07
+  - id: CM.PO-P
+    title: Políticas de comunicação
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: CT.DM-P
+    title: Gestão do tratamento de dados
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-FIN-001
+    - CTRL-MIN-001
+    - CTRL-RET-001
+    - CTRL-TIT-001
+    via_checks:
+    - P-02
+    - P-03
+    - P-05
+    - P-10
+    - P-19
+    - S-07
+    - E-02
+    - E-03
+  - id: CT.DP-P
+    title: Tratamento dissociado
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ANO-001
+    - CTRL-DEV-001
+    via_checks:
+    - P-09
+    - P-20
+    - S-14
+    - E-12
+  - id: CT.PO-P
+    title: Políticas de tratamento de dados
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-AIS-001
+    - CTRL-BAS-001
+    - CTRL-CON-001
+    via_checks:
+    - P-07
+    - P-13
+    - P-15
+    - P-22
+    - S-22
+    - E-04
+  - id: GV.AT-P
+    title: Conscientização e treinamento
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: GV.MT-P
+    title: Monitoramento e revisão
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: GV.PO-P
+    title: Políticas e processos de governança
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-BAS-001
+    via_checks:
+    - P-08
+  - id: GV.RM-P
+    title: Estratégia de gestão de risco
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: ID.BE-P
+    title: Ambiente de negócio
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: ID.DE-P
+    title: Risco do ecossistema de tratamento
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIS-001
+    - CTRL-TPR-001
+    - CTRL-XFR-001
+    via_checks:
+    - S-04
+    - S-08
+    - S-16
+    - S-18
+    - E-11
+    - E-13
+  - id: ID.IM-P
+    title: Inventário e mapeamento
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ADM-001
+    - CTRL-INV-001
+    via_checks:
+    - P-04
+    - P-16
+    - S-12
+    - E-00
+    - E-08
+  - id: ID.RA-P
+    title: Avaliação de risco
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    via_checks:
+    - P-17
+    - E-05
+    - E-06
+    - E-10
+  - id: PR.AC-P
+    title: Identidade, autenticação e controle de acesso
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-ACC-001
+    - CTRL-SEC-001
+    via_checks:
+    - P-11
+    - S-01
+    - S-06
+    - S-09
+    - S-15
+    - S-17
+    - S-20
+  - id: PR.DS-P
+    title: Segurança dos dados
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-APP-001
+    - CTRL-CRY-001
+    - CTRL-LOG-001
+    - CTRL-MIN-001
+    via_checks:
+    - P-01
+    - P-06
+    - P-14
+    - P-18
+    - P-23
+    - P-24
+    - S-03
+    - S-05
+  - id: PR.MA-P
+    title: Manutenção
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: PR.PO-P
+    title: Políticas de proteção de dados
+    coverage: none
+    requires_human_review: true
+    common_controls: []
+    via_checks: []
+  - id: PR.PT-P
+    title: Tecnologia de proteção
+    coverage: technical-partial
+    requires_human_review: true
+    common_controls:
+    - CTRL-AIE-001
+    - CTRL-AIS-001
+    - CTRL-APP-001
+    via_checks:
+    - S-02
+    - S-10
+    - S-11
+    - S-13
+    - S-19
+    - S-21
+    - E-09
