@@ -1,6 +1,6 @@
 # Mapping da suíte pse-suite para o catálogo common-controls.
 #
-# Aponta para o manifesto v0.21.0 (suites/pse-suite/v0.21.0.yaml): 58 checks
+# Aponta para o manifesto v0.22.1 (versão corrente) e aceita as versões listadas em accepted_suite_versions (ADR-007): 58 checks
 # `implemented` e `blocking_eligible: true`. As duas assertions PSE-DEP-* seguem
 # PLANEJADAS — o adaptador evidence-bundle não as emite — então CTRL-DEP-001
 # continua `planned`.
@@ -15,7 +15,9 @@ suite_mapping:
   suite_id: pse-suite
   contract_version: "1.0"
   source_schema: laudo-pse-1.0
-  suite_version: "0.21.0"
+  suite_version: "0.22.1"
+  # ADR-007: lista explícita das versões aceitas (cada uma com manifesto verificado por commit + catalog_hash).
+  accepted_suite_versions: ["0.21.0", "0.22.0", "0.22.1"]
 
   assertions:
     - id: P-01

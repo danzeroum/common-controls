@@ -95,6 +95,8 @@
 | Suíte | Versão | Release verificada | Capabilities | Future assertions |
 |---|---|---|---:|---:|
 | pse-suite | 0.21.0 | Sim | 58 | 2 |
+| pse-suite | 0.22.0 | Sim | 58 | 2 |
+| pse-suite | 0.22.1 | Sim | 58 | 2 |
 | pse-suite | 0.3.0 | Sim | 30 | 2 |
 
 ## Lifecycle summary

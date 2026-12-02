@@ -155,7 +155,7 @@ def test_mutacao_status_inseguro_em_evidencia_reprova(tmp_path):
 
 def test_mutacao_assertion_fora_do_manifesto_reprova(tmp_path):
     repo = _clone(tmp_path)
-    _edit(repo / "suites/pse-suite/v0.21.0.yaml",
+    _edit(repo / "suites/pse-suite/v0.22.1.yaml",
           "    - {id: S-14, kind: check, status: implemented, capability: security.prod-dump-restore}\n", "")
     code, f = vsc.validate_directory(repo)
     assert code != 0
@@ -171,6 +171,6 @@ def test_mutacao_controle_sem_politica_de_falha_fechada_reprova(tmp_path):
 
 def test_mutacao_manifesto_nao_verificado_reprova(tmp_path):
     repo = _clone(tmp_path)
-    _edit(repo / "suites/pse-suite/v0.21.0.yaml", "\n  release_verified: true\n", "\n  release_verified: false\n")
+    _edit(repo / "suites/pse-suite/v0.22.1.yaml", "\n  release_verified: true\n", "\n  release_verified: false\n")
     code, f = vsc.validate_directory(repo)
     assert code != 0

@@ -101,17 +101,23 @@ def load_repo(repo: Path) -> dict:
         controls[c["id"]] = c
     mapping = _yaml(repo / "mappings/pse-suite.yaml")["suite_mapping"]
     manifest = _yaml(repo / f"suites/pse-suite/v{mapping['suite_version']}.yaml")["suite"]
+    # ADR-007: versões aceitas ao mesmo tempo (lista explícita); sem a lista, só a versão corrente.
+    accepted = mapping.get("accepted_suite_versions") or [mapping["suite_version"]]
+    manifests = {v: _yaml(repo / f"suites/pse-suite/v{v}.yaml")["suite"] for v in accepted}
     profiles = {}
     for pid in PROFILE_ORDER:
         p = repo / "profiles" / f"{pid}.yaml"
         if p.exists():
             profiles[pid] = _yaml(p)["profile"]
-    return {"catalog": cat, "controls": controls, "mapping": mapping, "manifest": manifest, "profiles": profiles}
+    return {"catalog": cat, "controls": controls, "mapping": mapping, "manifest": manifest,
+            "manifests": manifests, "profiles": profiles}
 
 
 # ------------------------------------------------------------------ bundle
-def check_bundle(doc: dict, manifest: dict, mapping: dict, repo: Path) -> list[tuple[str, str]]:
-    """Problemas de integridade/contrato. Qualquer um => controles `blocked`."""
+def check_bundle(doc: dict, manifests: dict, mapping: dict, repo: Path) -> list[tuple[str, str]]:
+    """Problemas de integridade/contrato. Qualquer um => controles `blocked`.
+
+    `manifests` = {versão: manifesto} das versões ACEITAS (ADR-007)."""
     problems: list[tuple[str, str]] = []
     try:
         schema = json.loads((repo / "schemas/evidence-bundle-v1-draft.schema.json").read_text(encoding="utf-8"))
@@ -124,12 +130,18 @@ def check_bundle(doc: dict, manifest: dict, mapping: dict, repo: Path) -> list[t
     if not ce.verify_canonical_hash(doc):
         problems.append(("integrity_blocked", "hash canônico do bundle não confere"))
     prod = doc["evidence_bundle"]["producer"]
+    manifest = manifests.get(prod["suite_version"])
+    if manifest is None:
+        problems.append(("provenance_invalid",
+                         f"suíte {prod['suite_id']} {prod['suite_version']} não está entre as versões aceitas "
+                         f"{sorted(manifests)} (CI estrito não aceita versão não fixada)"))
+        return problems
     if prod["suite_id"] != manifest["id"]:
         problems.append(("provenance_invalid", f"suite_id {prod['suite_id']!r} != manifesto {manifest['id']!r}"))
-    if prod["suite_version"] != manifest["version"] or prod["suite_commit"] != manifest["commit"]:
+    if prod["suite_commit"] != manifest["commit"]:
         problems.append(("provenance_invalid",
-                         f"suíte {prod['suite_version']}@{prod['suite_commit'][:8]} difere da fixada no catálogo "
-                         f"{manifest['version']}@{manifest['commit'][:8]} (CI estrito não aceita outra versão/commit)"))
+                         f"suíte {prod['suite_version']}@{prod['suite_commit'][:8]} difere do commit fixado para essa versão "
+                         f"({manifest['commit'][:8]})"))
     if manifest.get("catalog_hash") and prod["catalog_hash"] != manifest["catalog_hash"]:
         problems.append(("provenance_invalid", "catalog_hash do bundle difere do manifesto fixado"))
     if not manifest.get("release_verified"):
@@ -203,7 +215,7 @@ def build(repo: Path, bundle_doc: dict, now: datetime, project_ev_doc: dict | No
     data = load_repo(repo)
     controls, mapping, manifest = data["controls"], data["mapping"], data["manifest"]
     lifecycles = {a["id"]: a["lifecycle"] for a in mapping["assertions"]}
-    problems = check_bundle(bundle_doc, manifest, mapping, repo)
+    problems = check_bundle(bundle_doc, data["manifests"], mapping, repo)
     blocked = bool(problems)
     eb = bundle_doc.get("evidence_bundle") if isinstance(bundle_doc, dict) else None
     if not isinstance(eb, dict) or any(c == "contract_incompatible" for c, _ in problems):
