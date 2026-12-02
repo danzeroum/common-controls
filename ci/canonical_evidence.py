@@ -55,6 +55,25 @@ def compute_canonical_hash(doc: dict) -> str:
     return f"sha256:{hashlib.sha256(payload).hexdigest()}"
 
 
+def compute_project_evidence_hash(doc: dict) -> str:
+    """Hash canônico de project-evidence/v0.1 (ADR-009): as regras do ADR-002 aplicadas à RAIZ do documento.
+
+    Remove SOMENTE integrity.canonical_hash; JSON UTF-8, sort_keys, separadores compactos,
+    ensure_ascii=False, allow_nan=False; SHA-256."""
+    if not isinstance(doc, dict) or "project_evidence" not in doc:
+        raise CanonicalError("documento sem chave 'project_evidence'")
+    stripped = copy.deepcopy(doc)
+    integrity = stripped.get("integrity")
+    if isinstance(integrity, dict):
+        integrity.pop("canonical_hash", None)
+    try:
+        payload = json.dumps(stripped, sort_keys=True, separators=(",", ":"),
+                             ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (ValueError, TypeError) as e:
+        raise CanonicalError(f"project-evidence não serializável como JSON: {e}")
+    return f"sha256:{hashlib.sha256(payload).hexdigest()}"
+
+
 def verify_canonical_hash(doc: dict) -> bool:
     """Verifica que integrity.canonical_hash bate com o hash recomputado."""
     try:

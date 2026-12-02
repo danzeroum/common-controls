@@ -47,7 +47,8 @@ NS = "https://danzeroum.github.io/common-controls/ns/oscal"
 _UUID_NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://danzeroum.github.io/common-controls/oscal-ar")
 GENERATOR_VERSION = "0.1.0"
 
-UNDECIDED = {"skipped", "errored", "not_assessed", "not_applicable", "missing", "expired", "planned_not_emitted", "wrong_validator"}
+UNDECIDED = {"skipped", "errored", "not_assessed", "not_applicable", "missing", "expired", "planned_not_emitted", "wrong_validator",
+             "rejected"}
 PROFILE_ORDER = ["iso-27001-2022", "iso-27701-2025", "nist-privacy-framework-1.0", "nist-csf-2.0", "owasp", "lgpd"]
 
 
@@ -158,7 +159,8 @@ def check_bundle(doc: dict, manifests: dict, mapping: dict, repo: Path) -> list[
 
 
 # ------------------------------------------------------------------ avaliação
-def evaluate_control(control: dict, assertions: dict, lifecycles: dict, project_ev: dict, now: datetime) -> dict:
+def evaluate_control(control: dict, assertions: dict, lifecycles: dict, project_ev: dict, now: datetime,
+                     project_rejected: str | None = None) -> dict:
     items = []
     for req in control["required_evidence"]["all_of"]:
         if "assertion" in req:
@@ -178,12 +180,22 @@ def evaluate_control(control: dict, assertions: dict, lifecycles: dict, project_
         else:
             ref, source = req["artifact"], req["source"]
             e = project_ev.get(ref)
-            if e is None:
+            if project_rejected:
+                st, why = "rejected", f"evidência de projeto recusada: {project_rejected}"
+            elif e is None:
                 st, why = "missing", "artefato do projeto não fornecido"
             elif e.get("validator") != req.get("validator"):
                 st, why = "wrong_validator", f"validador {e.get('validator')!r} != exigido {req.get('validator')!r}"
             else:
                 st, why = e["status"], e.get("reason", "")
+                # ADR-009: frescor vale também para artefato de projeto; sem collected_at não há idade a provar.
+                if st == "passed" and "freshness_days" in req:
+                    if not e.get("collected_at"):
+                        st, why = "expired", "artefato sem collected_at: idade não comprovável"
+                    else:
+                        age = (now - parse_utc(e["collected_at"])).total_seconds() / 86400
+                        if age > req["freshness_days"] or age < 0:
+                            st, why = "expired", f"evidência com {age:.1f} dias (limite {req['freshness_days']})"
         items.append({"source": source, "ref": ref, "status": st, "reason": why})
     n = len(items)
     passed = sum(1 for i in items if i["status"] == "passed")
@@ -200,6 +212,38 @@ def evaluate_control(control: dict, assertions: dict, lifecycles: dict, project_
     else:
         state = "indeterminate"
     return {"state": state, "items": items, "passed": passed, "failed": failed, "undecided": undecided, "total": n}
+
+
+PROJECT_EVIDENCE_SCHEMA = Path("schemas/project-evidence.schema.json")
+
+
+def check_project_evidence(doc: dict | None, eb: dict | None, bundle_usable: bool, repo: Path) -> tuple[str, str | None]:
+    """ADR-009. Retorna (binding, motivo_de_recusa).
+
+    binding: absent | legacy-unbound | bound | rejected. Documento versionado só vale se casar com o schema,
+    tiver hash canônico íntegro e o MESMO sujeito (repositório e commit) do evidence-bundle. Qualquer falha
+    recusa a evidência de projeto inteira — nunca item a item, porque um documento adulterado não tem item confiável."""
+    if doc is None:
+        return "absent", None
+    if not isinstance(doc, dict):
+        return "rejected", "documento não é objeto"
+    if "schema_version" not in doc:
+        return "legacy-unbound", None  # compatibilidade: sem amarração, e o AR diz isso
+    schema = json.loads((repo / PROJECT_EVIDENCE_SCHEMA).read_text(encoding="utf-8"))
+    errs = sorted(jsonschema.Draft202012Validator(schema).iter_errors(doc), key=lambda e: list(map(str, e.absolute_path)))
+    if errs:
+        return "rejected", f"fora do schema project-evidence/v0.1 em {'/'.join(map(str, errs[0].absolute_path)) or '(raiz)'}"
+    try:
+        if ce.compute_project_evidence_hash(doc) != doc["integrity"]["canonical_hash"]:
+            return "rejected", "hash canônico não confere"
+    except ce.CanonicalError as e:
+        return "rejected", f"hash canônico incalculável: {e}"
+    if not bundle_usable or not isinstance(eb, dict):
+        return "rejected", "sujeito do bundle indisponível para a amarração"
+    bs, ps = eb.get("subject", {}), doc["subject"]
+    if ps["repository"] != bs.get("repository") or ps["commit"] != bs.get("commit"):
+        return "rejected", "sujeito diferente do evidence-bundle (repositório/commit)"
+    return "bound", None
 
 
 DESC = {
@@ -231,8 +275,11 @@ def build(repo: Path, bundle_doc: dict, now: datetime, project_ev_doc: dict | No
     assertions = {} if blocked else {a["id"]: a for a in eb["assertions"]}
     subject, prod = eb["subject"], eb["producer"]
 
+    contract_ok = isinstance(bundle_doc, dict) and isinstance(bundle_doc.get("evidence_bundle"), dict) \
+        and not any(c == "contract_incompatible" for c, _ in problems)
+    pe_binding, pe_rejected = check_project_evidence(project_ev_doc, eb, contract_ok, repo)
     project_ev = {}
-    for e in (project_ev_doc or {}).get("project_evidence", []) or []:
+    for e in ([] if pe_rejected else (project_ev_doc or {}).get("project_evidence", []) or []):
         if e.get("status") not in ("passed", "failed", "skipped", "errored", "not_assessed"):
             raise ArError(f"project_evidence com status inválido: {e.get('artifact')!r}")
         project_ev[e["artifact"]] = e
@@ -278,7 +325,7 @@ def build(repo: Path, bundle_doc: dict, now: datetime, project_ev_doc: dict | No
         if blocked:
             ev = {"state": "blocked", "items": [], "passed": 0, "failed": 0, "undecided": 0, "total": len(c["required_evidence"]["all_of"])}
         else:
-            ev = evaluate_control(c, assertions, lifecycles, project_ev, now)
+            ev = evaluate_control(c, assertions, lifecycles, project_ev, now, pe_rejected)
         states[cid] = ev["state"]
         st = ev["state"]
         rel = []
@@ -320,6 +367,9 @@ def build(repo: Path, bundle_doc: dict, now: datetime, project_ev_doc: dict | No
     lim = list(dict.fromkeys(lim))  # sem duplicata (bundle + laudo dizem a mesma coisa)
     # Ausência NÃO é "alcance completo": sem declaração, o AR diz que o alcance é desconhecido.
     summary_props.append(prop("scope-coverage", "+".join(sources) if sources else "not-declared"))
+    summary_props.append(prop("project-evidence-binding", pe_binding))  # ADR-009
+    if pe_rejected:
+        summary_props.append(prop("project-evidence-rejected", pe_rejected))
     for pid, p in data["profiles"].items():
         none_n = sum(1 for i in p["items"] if i["coverage"] == "none")
         summary_props.append(prop("profile-items-without-technical-evidence", f"{pid}={none_n}"))

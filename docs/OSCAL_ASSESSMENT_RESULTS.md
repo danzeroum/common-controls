@@ -3,7 +3,7 @@
 ```bash
 python ci/oscal_assessment_results.py \
   --bundle pse-evidence-bundle.json \          # pse evidence-bundle (pse-suite >= 0.21.0)
-  --project-evidence project-evidence.yaml \   # opcional: evidência organizacional (source: project)
+  --project-evidence project-evidence.json \   # opcional: evidência organizacional (source: project; schema project-evidence/v0.1, ADR-009)
   --laudo laudo.json \                         # opcional: carrega `alcance` e indeterminados do laudo
   --now-utc 2026-12-02T12:00:00Z \
   --output ar.json
@@ -49,3 +49,10 @@ com `requires-human-review: true` — nem com todos os controles satisfeitos o i
 - O esquema OSCAL usa classes Unicode ECMAScript (`\p{L}`); o validador as traduz para `re` em tempo de validação (o arquivo vendorizado fica intacto).
 - Não testei importação em ferramenta GRC real, só validação contra o JSON Schema oficial.
 - Evidência de projeto é arquivo declarativo sem assinatura: quem a produz é o `project`.
+
+## Evidência de projeto (ADR-009)
+
+Formato: `schemas/project-evidence.schema.json` (`project-evidence/v0.1`). O documento só vale se o hash canônico conferir e o
+`subject` (repositório + commit) for o mesmo do evidence-bundle; caso contrário toda a evidência de projeto é recusada e cada
+exigência `source: project` sai `rejected`. `result.props.project-evidence-binding` diz `absent`, `legacy-unbound`, `bound` ou
+`rejected`. `freshness_days` vale também para artefato de projeto, medido por `collected_at`.
