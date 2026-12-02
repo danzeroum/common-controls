@@ -32,6 +32,13 @@
           "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
           "description": "Versão verificável da suíte cujo manifesto em suites/<suite_id>/<suite_version>.yaml valida as assertions deste mapping. Obrigatório para que o validador de compatibilidade resolva o manifesto."
         },
+        "accepted_suite_versions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+          "description": "Versões da suíte aceitas ao mesmo tempo (lista explícita, ADR-007). Cada uma precisa de manifesto verificado em suites/<id>/ com TODAS as assertions implemented deste mapping, e a lista deve incluir suite_version. Bundle de versão fora da lista é BLOQUEADO."
+        },
         "assertions": {
           "type": "array",
           "minItems": 1,

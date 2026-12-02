@@ -213,7 +213,7 @@ def _tampered():
 
 @pytest.mark.parametrize("make", [
     _tampered,
-    lambda: bundle(suite_version="0.22.0"),
+    lambda: bundle(suite_version="9.9.9"),
     lambda: bundle(suite_commit="f" * 40),
     lambda: bundle(catalog_hash="sha256:" + "0" * 64),
     lambda: {"evidence_bundle": {"schema_version": "x"}},

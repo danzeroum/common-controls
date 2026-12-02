@@ -1,0 +1,101 @@
+# Manifesto de capability da suíte pse-suite v0.22.1.
+#
+# Mesmas 58 capabilities e mesmo catalog_hash da 0.21.0 (régua e checks não mudaram).
+# Commit = head do PR #6 da pse-suite (adaptador: hash canônico ADR-002 e suite_commit do contexto). SE o merge for squash, o SHA muda: re-fixar.
+#
+# Verificação (2026-12-02), por inspeção do commit abaixo em worktree:
+#   - pyproject.toml: version = "0.22.1"
+#   - catalog_hash recomputado (pse.fingerprint.catalog_hash) = o declarado
+#   - 58 checks no catálogo, 58 capabilities distintas
+#
+# ATENÇÃO — release_verified: true significa "commit + versão + manifesto
+# coerentes", verificado pelo COMMIT. NÃO existe tag pública v0.22.1 (a tag
+# pública da pse-suite para na v0.3.0; criar tag é decisão do dono). Este
+# commit é o declarado acima; se o histórico for reescrito (squash), o SHA muda
+# e este manifesto deve ser re-fixado no commit resultante.
+#
+# Schema: schemas/suite-capabilities.schema.json
+
+suite:
+  id: pse-suite
+  version: 0.22.1
+  commit: 786f1d88f1bc752d189e36e51c8434323b4b7d55
+  source_schema: laudo-pse-1.0
+  catalog_hash: "sha256:c5e0c2573812efdd8d07def79e700545102f69654bbd5c421acc320d4eeaeab0"
+  release_verified: true
+  verified_at: "2026-12-02"
+
+  capabilities:
+    - {id: P-01, kind: check, status: implemented, capability: privacy.log-pii-masking}
+    - {id: P-02, kind: check, status: implemented, capability: privacy.retention-purge-job}
+    - {id: P-03, kind: check, status: implemented, capability: privacy.soft-delete-elimination}
+    - {id: P-04, kind: check, status: implemented, capability: privacy.data-catalog-liveness}
+    - {id: P-05, kind: check, status: implemented, capability: privacy.dto-minimization}
+    - {id: P-06, kind: check, status: implemented, capability: privacy.pseudonymization-key-segregation}
+    - {id: P-07, kind: check, status: implemented, capability: privacy.consent-granularity}
+    - {id: P-08, kind: check, status: implemented, capability: privacy.sensitive-legal-basis}
+    - {id: P-09, kind: check, status: implemented, capability: privacy.k-anonymity}
+    - {id: P-10, kind: check, status: implemented, capability: privacy.portability-endpoint}
+    - {id: P-11, kind: check, status: implemented, capability: privacy.oracle-resource}
+    - {id: P-13, kind: check, status: implemented, capability: privacy.consent-prechecked}
+    - {id: P-14, kind: check, status: implemented, capability: privacy.client-storage-pii}
+    - {id: P-15, kind: check, status: implemented, capability: privacy.training-feature-purpose}
+    - {id: P-16, kind: check, status: implemented, capability: privacy.training-dataset-governance}
+    - {id: P-17, kind: check, status: implemented, capability: privacy.sensitive-search-filter}
+    - {id: P-18, kind: check, status: implemented, capability: privacy.field-encryption-managed-key}
+    - {id: P-19, kind: check, status: implemented, capability: privacy.event-log-crypto-shredding}
+    - {id: P-20, kind: check, status: implemented, capability: privacy.unkeyed-hash-anonymization}
+    - {id: P-22, kind: check, status: implemented, capability: privacy.consent-before-trackers}
+    - {id: P-23, kind: check, status: implemented, capability: privacy.pii-in-transit-url}
+    - {id: P-24, kind: check, status: implemented, capability: privacy.published-file-metadata}
+    - {id: S-01, kind: check, status: implemented, capability: security.bola-idor}
+    - {id: S-02, kind: check, status: implemented, capability: security.rate-limit}
+    - {id: S-03, kind: check, status: implemented, capability: security.pii-in-error}
+    - {id: S-04, kind: check, status: implemented, capability: security.third-party-dpa}
+    - {id: S-05, kind: check, status: implemented, capability: security.egress-payload}
+    - {id: S-06, kind: check, status: implemented, capability: security.hardcoded-credential}
+    - {id: S-07, kind: check, status: implemented, capability: security.purpose-audit-log}
+    - {id: S-08, kind: check, status: implemented, capability: security.international-transfer}
+    - {id: S-09, kind: check, status: implemented, capability: security.client-token-persistence}
+    - {id: S-10, kind: check, status: implemented, capability: security.prompt-injection}
+    - {id: S-11, kind: check, status: implemented, capability: security.model-output-sink}
+    - {id: S-12, kind: check, status: implemented, capability: security.x-ethics-ontology}
+    - {id: S-13, kind: check, status: implemented, capability: security.stack-trace-exposure}
+    - {id: S-14, kind: check, status: implemented, capability: security.prod-dump-restore}
+    - {id: S-15, kind: check, status: implemented, capability: security.db-role-least-privilege}
+    - {id: S-16, kind: check, status: implemented, capability: security.data-residency}
+    - {id: S-17, kind: check, status: implemented, capability: security.session-cookie-flags}
+    - {id: S-18, kind: check, status: implemented, capability: security.frontend-third-party}
+    - {id: S-19, kind: check, status: implemented, capability: security.security-headers}
+    - {id: S-20, kind: check, status: implemented, capability: security.client-served-credential}
+    - {id: S-21, kind: check, status: implemented, capability: security.sourcemap-production}
+    - {id: S-22, kind: check, status: implemented, capability: security.purpose-legal-basis-binding}
+    - {id: E-00, kind: check, status: implemented, capability: ethics.automated-decision-scope}
+    - {id: E-01, kind: check, status: implemented, capability: ethics.decision-explanation}
+    - {id: E-02, kind: check, status: implemented, capability: ethics.decision-log}
+    - {id: E-03, kind: check, status: implemented, capability: ethics.contestation-endpoint}
+    - {id: E-04, kind: check, status: implemented, capability: ethics.human-in-the-loop}
+    - {id: E-05, kind: check, status: implemented, capability: ethics.discrimination-proxy}
+    - {id: E-06, kind: check, status: implemented, capability: ethics.fairness-disparity}
+    - {id: E-07, kind: check, status: implemented, capability: ethics.model-card}
+    - {id: E-08, kind: check, status: implemented, capability: ethics.lineage-traceability}
+    - {id: E-09, kind: check, status: implemented, capability: ethics.kill-switch}
+    - {id: E-10, kind: check, status: implemented, capability: ethics.uncertainty-quantification}
+    - {id: E-11, kind: check, status: implemented, capability: ethics.llm-prompt-pii-redaction}
+    - {id: E-12, kind: check, status: implemented, capability: ethics.derived-anonymity-claim}
+    - {id: E-13, kind: check, status: implemented, capability: ethics.undeclared-dependency-host}
+
+  # Planejadas e NÃO emitidas (o adaptador evidence_bundle_v1 as lista como
+  # futuras e nunca as emite). Não satisfazem controle ativo.
+  future_assertions:
+    - id: PSE-DEP-INVENTORY-MATCH
+      status: planned
+      source: future-evidence-bundle-adapter
+      blocking_eligible: false
+      target_contract: evidence-bundle/v1
+
+    - id: PSE-DEP-VULNERABILITY-SCAN
+      status: planned
+      source: future-evidence-bundle-adapter
+      blocking_eligible: false
+      target_contract: evidence-bundle/v1

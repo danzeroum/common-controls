@@ -271,6 +271,49 @@ def cross_validate_mapping(mapping_rel: str, mapping_doc: dict,
             ))
 
 
+def cross_validate_accepted_versions(mapping_rel: str, mapping_doc: dict,
+                                     manifests: dict, findings: list[Finding]) -> None:
+    """ADR-007: cada versão aceita tem manifesto verificado e cobre TODAS as assertions implemented do mapping."""
+    sm = mapping_doc.get("suite_mapping", {}) if mapping_doc else {}
+    accepted = sm.get("accepted_suite_versions")
+    if accepted is None:
+        return
+    suite_id, primary = sm.get("suite_id", ""), sm.get("suite_version", "")
+    if primary and primary not in accepted:
+        findings.append(Finding(
+            code="ACCEPTED-VERSIONS-WITHOUT-PRIMARY",
+            message=f"suite_version {primary!r} não está em accepted_suite_versions {accepted}",
+            location=mapping_rel))
+    implemented = {a["id"]: a.get("capability") for a in sm.get("assertions", []) or []
+                   if a.get("lifecycle") == "implemented"}
+    for ver in accepted:
+        mf = (manifests.get(suite_id) or {}).get(ver)
+        if mf is None:
+            findings.append(Finding(
+                code="ACCEPTED-VERSION-MANIFEST-MISSING",
+                message=f"versão aceita {ver!r} sem manifesto em suites/{suite_id}/",
+                location=mapping_rel, severity="critical"))
+            continue
+        suite = mf.get("suite", {})
+        if suite.get("release_verified") is not True:
+            findings.append(Finding(
+                code="ACCEPTED-VERSION-NOT-VERIFIED",
+                message=f"versão aceita {ver!r} sem release_verified=true",
+                location=mapping_rel, severity="critical"))
+        caps = {c.get("id"): c.get("capability") for c in suite.get("capabilities", []) or []}
+        for aid, cap in implemented.items():
+            if aid not in caps:
+                findings.append(Finding(
+                    code="ACCEPTED-VERSION-CAPABILITY-DRIFT",
+                    message=f"versão aceita {ver!r} não emite a assertion implemented {aid!r}",
+                    location=mapping_rel, severity="critical"))
+            elif cap and caps[aid] and caps[aid] != cap:
+                findings.append(Finding(
+                    code="ACCEPTED-VERSION-CAPABILITY-DRIFT",
+                    message=f"versão aceita {ver!r}: {aid!r} tem capability {caps[aid]!r}, o mapping declara {cap!r}",
+                    location=mapping_rel, severity="critical"))
+
+
 # -----------------------------------------------------------------------------
 # Cross-validation: controle vs mapping (assertion lifecycle)
 # -----------------------------------------------------------------------------
@@ -459,6 +502,7 @@ def validate_directory(repo_path: Path) -> tuple[int, list[Finding]]:
         # Cross-validation mapping vs manifesto
         for m_rel, m_doc in mappings_docs.items():
             cross_validate_mapping(m_rel, m_doc, manifests, findings)
+            cross_validate_accepted_versions(m_rel, m_doc, manifests, findings)
 
         # Carrega controls
         control_files = collect_yaml_files(repo_path / "controls")
