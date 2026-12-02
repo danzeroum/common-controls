@@ -231,7 +231,7 @@ def test_bundle_com_problema_bloqueia_todos_os_controles(make):
 
 def test_conteudo_sensivel_no_bundle_falha_fechado():
     b = bundle({"S-07": "skipped"})
-    b["evidence_bundle"]["assertions"][[a["id"] for a in b["evidence_bundle"]["assertions"]].index("S-07")]["reason"] = "api_key vazou"
+    b["evidence_bundle"]["assertions"][[a["id"] for a in b["evidence_bundle"]["assertions"]].index("S-07")]["reason"] = "vazou " + "AK" + "IA" + "ABCDEFGH12345678"
     b["evidence_bundle"]["integrity"]["canonical_hash"] = ce.compute_canonical_hash(b)
     with pytest.raises(oar.ArError):
         run(b)

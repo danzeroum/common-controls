@@ -25,4 +25,4 @@ include = ["ci*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["ci", "tests", "."]
+pythonpath = ["ci", "ci/lib", "tests", "."]

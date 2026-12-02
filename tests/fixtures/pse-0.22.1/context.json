@@ -1,0 +1,10 @@
+{
+ "suite_commit": "786f1d88f1bc752d189e36e51c8434323b4b7d55",
+ "subject": {
+  "repository": "example/consumidor-ruim",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tree_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "target_lock_hash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "scope_fingerprint": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+ }
+}

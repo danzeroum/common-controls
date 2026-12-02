@@ -1,0 +1,525 @@
+{
+ "alcance": {
+  "alcance_parcial": [],
+  "arquivos_em_alcance_parcial": 0,
+  "arquivos_fora_de_alcance": 0,
+  "fora_de_alcance": [],
+  "lidos": [
+   {
+    "arquivos": 4,
+    "ferramenta": "ast (stdlib)",
+    "linguagem": "Python"
+   },
+   {
+    "arquivos": 3,
+    "ferramenta": "PyYAML",
+    "linguagem": "YAML"
+   }
+  ],
+  "nota": "Todo arquivo de codigo ou declaracao do alvo esta em linguagem que a suite le, ou em linguagem de alcance parcial declarado."
+ },
+ "artifact": {
+  "autorizacao": null,
+  "catalog_hash": "c5e0c2573812efdd8d07def79e700545102f69654bbd5c421acc320d4eeaeab0",
+  "config_fingerprint": null,
+  "modo": "pse_inventory",
+  "repo_commit": null,
+  "schema_version": "laudo-pse-1.0",
+  "suite": "pse-suite",
+  "suite_version": "0.22.1",
+  "timestamp_utc": "2026-12-02T10:00:00Z"
+ },
+ "checks_executados": [
+  "E-00",
+  "E-04",
+  "E-05",
+  "E-07",
+  "E-10",
+  "E-11",
+  "E-13",
+  "P-01",
+  "P-03",
+  "P-04",
+  "P-06",
+  "P-07",
+  "P-09",
+  "P-13",
+  "P-14",
+  "P-17",
+  "P-20",
+  "S-04",
+  "S-05",
+  "S-06",
+  "S-08",
+  "S-09",
+  "S-10",
+  "S-11",
+  "S-13",
+  "S-14",
+  "S-15"
+ ],
+ "checks_indeterminados": [
+  {
+   "id": "E-06",
+   "motivo": "dataset de avaliacao ausente: nenhum `fairness_dataset` declarado em pse-config.yaml. Fairness sem dados representativos e teatro, e a suite nao sai procurando qual arquivo seria o dataset"
+  },
+  {
+   "id": "E-12",
+   "motivo": "exportacao de derivado (embedding/hash) encontrada, mas nao ha catalogo de dados para dizer se a origem e pessoal — sem inventario a alegacao de anonimato nao e verificavel (catalogo cobrado por P-04)"
+  }
+ ],
+ "checks_nao_habilitados": [
+  {
+   "id": "E-01",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "E-02",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "E-03",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "E-09",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "P-05",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "P-10",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "P-11",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "P-22",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "P-23",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "P-24",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-01",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-02",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-03",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-07",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-17",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-18",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-19",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-20",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  },
+  {
+   "id": "S-21",
+   "motivo": "Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado."
+  }
+ ],
+ "checks_previstos": [],
+ "checks_pulados": [
+  {
+   "id": "E-08",
+   "motivo": "nenhum tratamento de dado pessoal a rastrear: o catalogo nao declara campo personal/sensitive (catalogo em si e cobrado por P-04)"
+  },
+  {
+   "id": "P-02",
+   "motivo": "catalogo de dados ausente — cobrado por P-04"
+  },
+  {
+   "id": "P-08",
+   "motivo": "catalogo de dados ausente — cobrado por P-04"
+  },
+  {
+   "id": "P-15",
+   "motivo": "nenhuma chamada de treino no codigo — nao ha feature a confrontar com o catalogo"
+  },
+  {
+   "id": "P-16",
+   "motivo": "nenhuma chamada de treino no codigo — nao ha dataset de treino a inventariar"
+  },
+  {
+   "id": "P-18",
+   "motivo": "catalogo de dados ausente — cobrado por P-04; sem inventario nao ha campo sensivel a confrontar"
+  },
+  {
+   "id": "P-19",
+   "motivo": "nenhuma producao de evento em barramento append-only no codigo — nao ha registro imutavel a confrontar com o direito de eliminacao"
+  },
+  {
+   "id": "S-12",
+   "motivo": "nenhum arquivo se declara contrato de API (sem chave `openapi` nem `swagger` de topo) — nao ha contrato a confrontar"
+  },
+  {
+   "id": "S-16",
+   "motivo": "nenhuma politica de residencia de dados declarada (`data_residency` na config ou no manifesto) — sem promessa nao ha o que confrontar, e supor uma jurisdicao seria a suite decidindo pelo consumidor"
+  },
+  {
+   "id": "S-22",
+   "motivo": "nenhuma finalidade entra no servidor: nenhum ponto do codigo le `X-Purpose` nem chave equivalente da requisicao. Sem lugar onde a finalidade chegue nao ha lugar onde a base legal possa ser exigida — e declarar finalidades sem le-las e defeito de propagacao, que e de S-07"
+  }
+ ],
+ "cobertura": {
+  "catalogo_total": 58,
+  "executados": 27,
+  "implementados_nos_packs": 58,
+  "por_dominio": {
+   "ai": 15,
+   "api": 16,
+   "backend": 16,
+   "data": 15,
+   "frontend": 11
+  }
+ },
+ "correlacoes": [
+  {
+   "achados_dinamicos": [],
+   "achados_estaticos": [
+    {
+     "arquivo": ".env",
+     "check_id": "P-06",
+     "linha": 4
+    },
+    {
+     "arquivo": "app.py",
+     "check_id": "P-06",
+     "linha": 7
+    }
+   ],
+   "cenario": "so_na_camada_estatica",
+   "falha": "credencial fora do cofre",
+   "leitura": "credencial fora do cofre: presente no codigo e nao observado no alvo — a chave esta no codigo e nao foi servida na pagina observada — continua exposta a quem tem o repositorio, e a urgencia e outra. Nao e falso positivo do estatico: e defeito que a observacao nao exercitou.",
+   "par": [
+    "P-06",
+    "S-20"
+   ]
+  },
+  {
+   "achados_dinamicos": [],
+   "achados_estaticos": [
+    {
+     "arquivo": "app.py",
+     "check_id": "S-04",
+     "linha": 13
+    }
+   ],
+   "cenario": "so_na_camada_estatica",
+   "falha": "terceiro tratando dado do titular sem estar declarado",
+   "leitura": "terceiro tratando dado do titular sem estar declarado: presente no codigo e nao observado no alvo — o manifesto ou o codigo citam o terceiro e a pagina observada nao o contactou: rota nao visitada, feature desligada, ou integracao ja removida do runtime. Nao e falso positivo do estatico: e defeito que a observacao nao exercitou.",
+   "par": [
+    "S-04",
+    "S-18"
+   ]
+  }
+ ],
+ "dominios": [
+  "frontend",
+  "api",
+  "backend",
+  "data",
+  "ai"
+ ],
+ "duracao_s": 0.03,
+ "exit_code": 10,
+ "findings": [
+  {
+   "arquivo": "app.py",
+   "base_legal": "LGPD Art. 20 §3",
+   "check_id": "E-04",
+   "descricao": "'negar_credito' decide sobre direitos (credito, conta, beneficio) e nao chama nenhuma rota de revisao humana. Mencao em comentario nao conta: so chamada que executa.",
+   "domain": [
+    "ai",
+    "backend"
+   ],
+   "linha": 23,
+   "pack": "ethics",
+   "recomendacao": "Encaminhar decisoes limitrofes/incertas para analista e registrar evidencia da revisao (decision log).",
+   "severidade": "CRITICO",
+   "snippet": "def negar_credito(...)",
+   "titulo": "Decisao de alto impacto 100% automatizada",
+   "trace": null
+  },
+  {
+   "arquivo": "app.py",
+   "base_legal": "LGPD Art. 6o IX",
+   "check_id": "E-05",
+   "descricao": "Variaveis como CEP/bairro/genero discriminam indiretamente por raca/classe quando entram no score, e nao ha chamada de ajuste de fairness que execute.",
+   "domain": [
+    "ai"
+   ],
+   "linha": 28,
+   "pack": "ethics",
+   "recomendacao": "Aplicar re-weighting / equalized odds e justificar a base legal de cada variavel; documentar no Model Card.",
+   "severidade": "ALTO",
+   "snippet": "def calcular_score(renda, cep):",
+   "titulo": "Score usa variavel proxy de discriminacao sem ajuste",
+   "trace": null
+  },
+  {
+   "arquivo": "ml.py",
+   "base_legal": "EbD-AI / LGPD Art. 20",
+   "check_id": "E-07",
+   "descricao": "Ha treino/inferencia de modelo sem documentacao formal de proposito, limitacoes, dados de treino e metricas de fairness.",
+   "domain": [
+    "ai"
+   ],
+   "linha": 1,
+   "pack": "ethics",
+   "recomendacao": "Criar model-card.yaml (Mitchell et al., 2019) versionado com o codigo; validar no CI.",
+   "severidade": "ALTO",
+   "snippet": "from sklearn",
+   "titulo": "Codigo de ML sem Model Card versionado",
+   "trace": null
+  },
+  {
+   "arquivo": "ia.py",
+   "base_legal": "LGPD Art. 46 + Art. 42 (responsabilidade solidaria)",
+   "check_id": "E-11",
+   "descricao": "A chamada `llm.complete` envia dado pessoal a um modelo de linguagem ('cpf' e interpolado no prompt sem redacao). O prompt sai do perimetro para um operador que pode registra-lo, reproduzi-lo em outra resposta ou usa-lo para treino — e o controlador responde solidariamente por isso.",
+   "domain": [
+    "ai",
+    "backend"
+   ],
+   "linha": 9,
+   "pack": "ethics",
+   "recomendacao": "Redigir/pseudonimizar antes de montar o prompt (funcao que EXECUTA, nao comentario); declarar o fornecedor no manifesto com DPA e politica de retencao zero para prompts.",
+   "severidade": "CRITICO",
+   "snippet": "return llm.complete(f\"cliente {user.cpf} pediu reembolso\")      # E-11 CRITICO",
+   "titulo": "Prompt de LLM recebe dado pessoal sem redacao",
+   "trace": null
+  },
+  {
+   "arquivo": "node_modules/rastreador-ui/dist/index.js",
+   "base_legal": "LGPD Art. 39 + Art. 42 (responsabilidade solidaria)",
+   "check_id": "E-13",
+   "descricao": "O pacote 'rastreador-ui' embute chamadas para telemetria.rastreador.example.net, que nao consta no manifesto de terceiros. Nenhuma linha do codigo de primeira parte cita esse host — por isso S-04 nao o ve. O titular nao distingue voce do seu fornecedor: perante ele, quem escolheu a dependencia responde pelo que ela faz.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 4,
+   "pack": "ethics",
+   "recomendacao": "Registrar o destino no manifesto (com DPA, residencia e base de transferencia), fixar a versao de 'rastreador-ui' ou substituir a dependencia; bloquear o egresso na borda enquanto isso nao acontece.",
+   "severidade": "ALTO",
+   "snippet": null,
+   "titulo": "Host de dependencia fora do manifesto: telemetria.rastreador.example.net",
+   "trace": null
+  },
+  {
+   "arquivo": "app.py",
+   "base_legal": "LGPD Art. 46",
+   "check_id": "P-01",
+   "descricao": "Chamada de log recebe dado pessoal sem pseudonimizacao (variavel 'cpf' vai crua para o log) — risco de exposicao em vazamento de logs.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 12,
+   "pack": "privacy",
+   "recomendacao": "Mascarar PII antes de logar (ex.: mascarar(cpf)); logs sensiveis com chave KMS separada.",
+   "severidade": "CRITICO",
+   "snippet": "logger.info(f\"novo cadastro cpf={cpf} email={email}\")   # P-01",
+   "titulo": "Log grava dado pessoal sem mascaramento",
+   "trace": null
+  },
+  {
+   "arquivo": "app.py",
+   "base_legal": "LGPD Art. 46",
+   "check_id": "P-01",
+   "descricao": "Chamada de log recebe dado pessoal sem pseudonimizacao (valor de dado pessoal escrito no proprio codigo) — risco de exposicao em vazamento de logs.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 20,
+   "pack": "privacy",
+   "recomendacao": "Mascarar PII antes de logar (ex.: mascarar(cpf)); logs sensiveis com chave KMS separada.",
+   "severidade": "CRITICO",
+   "snippet": "logger.warning(\"falha ao validar cpf=52*.***.***-** de %s\", usuario)",
+   "titulo": "Log grava dado pessoal sem mascaramento",
+   "trace": null
+  },
+  {
+   "arquivo": "models.py",
+   "base_legal": "LGPD Art. 18 VI",
+   "check_id": "P-03",
+   "descricao": "Registros sao apenas marcados como deletados e permanecem acessiveis via SQL direto ou backup.",
+   "domain": [
+    "data"
+   ],
+   "linha": 5,
+   "pack": "privacy",
+   "recomendacao": "Job que elimina fisicamente apos o periodo de retencao; crypto-shredding para dados criptografados.",
+   "severidade": "ALTO",
+   "snippet": "deleted_at: datetime | None = None                 # P-03",
+   "titulo": "Soft-delete sem eliminacao definitiva",
+   "trace": null
+  },
+  {
+   "arquivo": "tests/qa/catalog.yaml",
+   "base_legal": "LGPD Art. 37",
+   "check_id": "P-04",
+   "descricao": "Sem inventario (campo -> classe, dono, finalidade, base legal, retencao) nenhum outro controle de privacidade opera.",
+   "domain": [
+    "data"
+   ],
+   "linha": 1,
+   "pack": "privacy",
+   "recomendacao": "Criar tests/qa/catalog.yaml conforme pse/schemas/catalog-1.0.json.",
+   "severidade": "ALTO",
+   "snippet": null,
+   "titulo": "Catalogo de dados ausente",
+   "trace": null
+  },
+  {
+   "arquivo": ".env",
+   "base_legal": "LGPD Art. 46",
+   "check_id": "P-06",
+   "descricao": "Chave de pseudonimizacao ou segredo hardcoded — vazamento do repositorio revela os dados protegidos.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 4,
+   "pack": "privacy",
+   "recomendacao": "Mover para cofre (Vault/KMS/Secret Manager) com rotacao; nunca versionar o valor.",
+   "severidade": "CRITICO",
+   "snippet": "hmac_key = \"R7***\"",
+   "titulo": "Chave/segredo em texto claro no codigo",
+   "trace": null
+  },
+  {
+   "arquivo": "app.py",
+   "base_legal": "LGPD Art. 46",
+   "check_id": "P-06",
+   "descricao": "Chave de pseudonimizacao ou segredo hardcoded — vazamento do repositorio revela os dados protegidos.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 7,
+   "pack": "privacy",
+   "recomendacao": "Mover para cofre (Vault/KMS/Secret Manager) com rotacao; nunca versionar o valor.",
+   "severidade": "CRITICO",
+   "snippet": "hmac_key = \"su***\"                      # P-06",
+   "titulo": "Chave/segredo em texto claro no codigo",
+   "trace": null
+  },
+  {
+   "arquivo": "tests/qa/consent-model.yaml",
+   "base_legal": "LGPD Art. 7o-8o",
+   "check_id": "P-07",
+   "descricao": "Nenhum modelo em tests/qa/consent-model.yaml. Sem finalidades declaradas nao ha como saber a que o titular consentiu — nem para registrar, nem para revogar.",
+   "domain": [
+    "api",
+    "data"
+   ],
+   "linha": 1,
+   "pack": "privacy",
+   "recomendacao": "Criar tests/qa/consent-model.yaml conforme pse/schemas/consent-model-1.0.json.",
+   "severidade": "ALTO",
+   "snippet": null,
+   "titulo": "Modelo de consentimento ausente",
+   "trace": null
+  },
+  {
+   "arquivo": "app.py",
+   "base_legal": "LGPD Art. 39",
+   "check_id": "S-04",
+   "descricao": "Endpoint de terceiro (categoria conhecida: analytics) usado no codigo sem entrada em .privacy/third-party-manifest.yml.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 13,
+   "pack": "security",
+   "recomendacao": "Registrar a integracao com DPA, residencia de dados e base de transferencia — ou remover a chamada.",
+   "severidade": "ALTO",
+   "snippet": null,
+   "titulo": "Host externo nao registrado no manifesto: analytics.google.com",
+   "trace": null
+  },
+  {
+   "arquivo": ".env",
+   "base_legal": "LGPD Art. 46",
+   "check_id": "S-06",
+   "descricao": "Credencial hardcoded: irrevogavel sem novo deploy e compartilhada por todo consumidor do codigo.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 5,
+   "pack": "security",
+   "recomendacao": "Chave por parceiro em cofre, com TTL, rotacao e revogacao em 1 clique.",
+   "severidade": "CRITICO",
+   "snippet": "api_key = \"sk***\"",
+   "titulo": "API key / token de parceiro em texto claro",
+   "trace": null
+  },
+  {
+   "arquivo": "app.py",
+   "base_legal": "LGPD Art. 46",
+   "check_id": "S-06",
+   "descricao": "Credencial hardcoded: irrevogavel sem novo deploy e compartilhada por todo consumidor do codigo.",
+   "domain": [
+    "backend"
+   ],
+   "linha": 8,
+   "pack": "security",
+   "recomendacao": "Chave por parceiro em cofre, com TTL, rotacao e revogacao em 1 clique.",
+   "severidade": "CRITICO",
+   "snippet": "api_key = \"sk***\"                   # S-06",
+   "titulo": "API key / token de parceiro em texto claro",
+   "trace": null
+  }
+ ],
+ "packs": [
+  "ethics",
+  "privacy",
+  "security"
+ ],
+ "packs_desabilitados": [],
+ "packs_fora_de_escopo": [],
+ "relatorios": {
+  "cobertura_catalogo": {
+   "presente": false
+  },
+  "cobertura_parcial": {
+   "P-07": "metade runtime nao executada: Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado.",
+   "P-09": "metade runtime nao executada: Trabalho A nao habilitado: nenhum `target` declarado em pse-config.yaml. Check previsto e nao habilitado.",
+   "S-05": "metade estatica apenas; observacao por proxy de egresso exige receptor declarado no contrato de Trabalho A (ausencia conhecida)"
+  }
+ },
+ "resumo": {
+  "por_severidade": {
+   "ALTO": 7,
+   "CRITICO": 8
+  },
+  "total_findings": 15
+ },
+ "schema": "laudo-pse-1.0",
+ "veredito": "violacao"
+}
