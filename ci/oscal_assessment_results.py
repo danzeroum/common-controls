@@ -125,7 +125,9 @@ def check_bundle(doc: dict, manifests: dict, mapping: dict, repo: Path) -> list[
     except (OSError, json.JSONDecodeError) as e:
         raise ArError(f"schema do bundle ilegível: {e}")
     if errs:
-        problems.append(("contract_incompatible", f"bundle fora do schema evidence-bundle/v1-draft: {errs[0].message[:120]}"))
+        # NÃO ecoa o valor ofensor (pode ser caminho/dado): só onde e qual regra falhou.
+        where = "/".join(str(x) for x in errs[0].absolute_path) or "<raiz>"
+        problems.append(("contract_incompatible", f"bundle fora do schema evidence-bundle/v1-draft em {where} (regra {errs[0].validator})"))
         return problems
     if not ce.verify_canonical_hash(doc):
         problems.append(("integrity_blocked", "hash canônico do bundle não confere"))
@@ -301,13 +303,23 @@ def build(repo: Path, bundle_doc: dict, now: datetime, project_ev_doc: dict | No
         findings.append(f)
 
     sel_profiles, summary_props = [], []
-    lim = []
+    lim: list[tuple[str, str]] = []
+    sources = []
+    sc = None if blocked else eb.get("scope_coverage")
+    if sc:  # ADR-008: alcance declarado pelo próprio bundle (coberto pelo hash canônico)
+        sources.append("bundle")
+        lim += [("auditado_parcial", x["name"]) for x in sc.get("partial", [])]
+        lim += [("fora_de_alcance", x["name"]) for x in sc.get("out_of_scope", [])]
     if laudo:
+        sources.append("laudo")
         al = laudo.get("alcance") or {}
         lim += [("auditado_parcial", x.get("linguagem")) for x in al.get("alcance_parcial") or []]
         lim += [("fora_de_alcance", x.get("linguagem")) for x in al.get("fora_de_alcance") or []]
-        for s in laudo.get("checks_indeterminados") or []:
-            lim.append(("indeterminado", s.get("id")))
+        for s_ in laudo.get("checks_indeterminados") or []:
+            lim.append(("indeterminado", s_.get("id")))
+    lim = list(dict.fromkeys(lim))  # sem duplicata (bundle + laudo dizem a mesma coisa)
+    # Ausência NÃO é "alcance completo": sem declaração, o AR diz que o alcance é desconhecido.
+    summary_props.append(prop("scope-coverage", "+".join(sources) if sources else "not-declared"))
     for pid, p in data["profiles"].items():
         none_n = sum(1 for i in p["items"] if i["coverage"] == "none")
         summary_props.append(prop("profile-items-without-technical-evidence", f"{pid}={none_n}"))

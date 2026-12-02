@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:de68e6eef8f884a4458fac040b31181ec7b7caf47f44004d4a4113a5e58eb8dd",
+  "content_root": "sha256:5338fa5345fe99b83530a5cfb8c725ded95412d61c803ce900fd452412940ed7",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -80,7 +80,7 @@
     },
     {
       "path": "ci/oscal_assessment_results.py",
-      "sha256": "ab9ccb262fbe42953c5326a8a07a27b3116ec7fcced28576537a5c0369c15ca0"
+      "sha256": "b3caeb7ac8d7de8bc4b1d101ff3dbb0713440e73287538fad775c3faa9b58bfe"
     },
     {
       "path": "ci/validate_catalog.py",
@@ -219,6 +219,10 @@
       "sha256": "4eef99ccc53494e4d0e67aaa4b91c392730510eab59c35a71703cdc0ac0f002b"
     },
     {
+      "path": "docs/ADR-008-alcance-no-evidence-bundle.md",
+      "sha256": "7cac110f1e8907ccf62a8c49d97ede6bd262c90bbdeda342ed31c1477b087362"
+    },
+    {
       "path": "docs/AGENT_EXECUTION_PROMPT.md",
       "sha256": "243c9f4efea79367494c68fb19503836826eb9a900d8cb1d54aaf2fee03acb0a"
     },
@@ -240,7 +244,7 @@
     },
     {
       "path": "docs/OSCAL_ASSESSMENT_RESULTS.md",
-      "sha256": "67b8e3d02cf2b917939f8dd93396675dc56c3ab429d476834974407b415b9296"
+      "sha256": "086b9b28da6c3d56d18a9d3c0f87e184799d1ae1f205924cc6b6a3012e562d4d"
     },
     {
       "path": "docs/PROJECT_SUITE_CONTRACT_COMPATIBILITY.md",
@@ -388,7 +392,7 @@
     },
     {
       "path": "schemas/evidence-bundle-v1-draft.schema.json",
-      "sha256": "e73ae83741ef2440ff66dd5fe5007f3365a7c43a926dc2b426bf8f6cfc71d028"
+      "sha256": "c6c1fe7df82b2bf08923bded4371f832eb33fb8c53cae7f720fb0dc2c2ff33f4"
     },
     {
       "path": "schemas/evidence-input.schema.json",
@@ -547,6 +551,30 @@
       "sha256": "a123308370032d2844cb378d6fb09a4b8fdff75bf4943d4b403a3db4abc577a2"
     },
     {
+      "path": "tests/fixtures/evidence-bundle-draft/invalid/scope-coverage-extra-property.yaml",
+      "sha256": "58464de9cdf55781cad5536a70afa419dce5f4b4c211855e9334618316648163"
+    },
+    {
+      "path": "tests/fixtures/evidence-bundle-draft/invalid/scope-coverage-missing-out-of-scope.yaml",
+      "sha256": "efd48ecaa710c563be4ff52b61650e2aeff4db90ec828d9c6dcf70ed3512b0e8"
+    },
+    {
+      "path": "tests/fixtures/evidence-bundle-draft/invalid/scope-coverage-path-as-name.yaml",
+      "sha256": "68cd1850469a20bd6a5f815cec8b607550de2eaffad2211295bcb4e0689fc504"
+    },
+    {
+      "path": "tests/fixtures/evidence-bundle-draft/invalid/scope-coverage-unknown-kind.yaml",
+      "sha256": "33485c6ba09f5af6c753861dc654f80578f20a9b255322648bf25796c9d6e555"
+    },
+    {
+      "path": "tests/fixtures/evidence-bundle-draft/invalid/scope-coverage-wrong-version.yaml",
+      "sha256": "243862a6cd74df981ce7cf369a2a4e743ff5b02d213e3105f48f7cd66907fe11"
+    },
+    {
+      "path": "tests/fixtures/evidence-bundle-draft/invalid/scope-coverage-zero-files.yaml",
+      "sha256": "171e2f7ed8c3ab1776a7fa8dde6d155e9ecfda4475457b8efd89490b51bb6235"
+    },
+    {
       "path": "tests/fixtures/evidence-bundle-draft/invalid/skipped-without-reason.yaml",
       "sha256": "6ed1effebecda48a20db0aea70f01ea0df7198b039bece3761a56b903bbbb645"
     },
@@ -557,6 +585,14 @@
     {
       "path": "tests/fixtures/evidence-bundle-draft/valid/passed-bundle.yaml",
       "sha256": "336778d781210dd5167f3d787e99e3a3836324716c68db4a089f70703abce7ec"
+    },
+    {
+      "path": "tests/fixtures/evidence-bundle-draft/valid/scope-coverage-bundle.yaml",
+      "sha256": "16e69974ad62b12d020ba06054c5814d777b5352de90cacbf3c286566fc1cd0e"
+    },
+    {
+      "path": "tests/fixtures/evidence-bundle-draft/valid/scope-coverage-declared-empty-bundle.yaml",
+      "sha256": "1927e4412462ae5c9d56c9a1891a975a9378316181ad6dd70c0680f77f5bcd05"
     },
     {
       "path": "tests/fixtures/evidence-bundle-draft/valid/skipped-bundle.yaml",
@@ -773,6 +809,10 @@
     {
       "path": "tests/test_schema_anchoring.py",
       "sha256": "c689395a846642e84c16031cd7e414a246db025b45596b076ae2108f2a55c5cb"
+    },
+    {
+      "path": "tests/test_scope_coverage.py",
+      "sha256": "96d1c870444e273c77dd4cc7ee630aa77765deeb41bda69f949a47aa1f450d30"
     },
     {
       "path": "tests/test_sensitive_content.py",
