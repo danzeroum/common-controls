@@ -53,10 +53,10 @@ def check(cond, msg):
 def materialize(src: Path, dst: Path) -> None:
     """Copia o fixture e monta, em runtime, os valores plantados (sem literal no repositório)."""
     shutil.copytree(src, dst)
-    # O pacote de entrega proíbe node_modules/ e dist/ no repositório: o fixture os guarda com `_` e o runtime os restaura.
+    # O pacote de entrega proíbe node_modules/ e dist/ no repositório: o fixture os guarda como `_node_modules` e `outdir` e o runtime os restaura.
     if (dst / "_node_modules").exists():
         (dst / "_node_modules").rename(dst / "node_modules")
-        for d in list((dst / "node_modules").rglob("_dist")):
+        for d in list((dst / "node_modules").rglob("outdir")):
             d.rename(d.with_name("dist"))
     app = dst / "app.py"
     if app.exists():

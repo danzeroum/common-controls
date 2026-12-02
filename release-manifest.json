@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:1e5aa1e308c8c80d1ec8ad29674a92df81ef0e96d2546c39b351d574f2fe63b5",
+  "content_root": "sha256:de68e6eef8f884a4458fac040b31181ec7b7caf47f44004d4a4113a5e58eb8dd",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -40,7 +40,7 @@
     },
     {
       "path": "ci/e2e_chain.py",
-      "sha256": "6b48b27a9aaaacfac9cdcc8234e5e9a3ce1896098cdf49e77fac8846b6b2d159"
+      "sha256": "ae80cd3c0a5e539d886d1f20bdbc5401e6465de4b26dcb50032cb60c3cd34581"
     },
     {
       "path": "ci/generate_control_coverage.py",
@@ -499,7 +499,7 @@
       "sha256": "683a9f9479b4d92107062fa160a3e3bc8687d4e65f48d935c5483902a0484754"
     },
     {
-      "path": "tests/fixtures/e2e/consumidor_ruim/_node_modules/rastreador-ui/_dist/index.js",
+      "path": "tests/fixtures/e2e/consumidor_ruim/_node_modules/rastreador-ui/outdir/index.js",
       "sha256": "dacb20b91987f711bf615acf0456233f58795fd56a6899ddf43b02d6a25a05e1"
     },
     {
