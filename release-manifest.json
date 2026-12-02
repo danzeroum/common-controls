@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:2a36b2d5dc187bac28cfd6c63158fc131f914c4099fdcd10cb17e9021ba14cc3",
+  "content_root": "sha256:8ec1cb3056e42eab8034b2902ed8d95ef69db0a84b8d5f5cd4faa666bb21a416",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -676,7 +676,7 @@
     },
     {
       "path": "tests/test_pse_021_controls.py",
-      "sha256": "c6ff84298fb5eb496cc972c567eba8c021a66a6a83c8f066151bc2e75dd5976f"
+      "sha256": "36d2a7b915f8ade6b4764859a3437e6632986f51c910f15cf1d6d75f2f914174"
     },
     {
       "path": "tests/test_release_manifest.py",
