@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:202278235f4505ae65c2fe8294692fa6ce523c9bddc73115302d531f21b83c3b",
+  "content_root": "sha256:1e5aa1e308c8c80d1ec8ad29674a92df81ef0e96d2546c39b351d574f2fe63b5",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -40,7 +40,7 @@
     },
     {
       "path": "ci/e2e_chain.py",
-      "sha256": "a8350e8f651abbd64b87b92078d017cc11ab7a9b52d1485dbf53f24b2d953f6b"
+      "sha256": "6b48b27a9aaaacfac9cdcc8234e5e9a3ce1896098cdf49e77fac8846b6b2d159"
     },
     {
       "path": "ci/generate_control_coverage.py",
@@ -451,6 +451,10 @@
       "sha256": "9ae307d3a67024fa864f1ec058956a208862a2a06a363a1405a4d8d374c63852"
     },
     {
+      "path": "tests/fixtures/e2e/consumidor_bom/_node_modules/coleta-ok/index.js",
+      "sha256": "f456c5966547d4a26d0618a5cb593f82a11ea4c3fc5c297b5fbf4fa7a6eea8af"
+    },
+    {
       "path": "tests/fixtures/e2e/consumidor_bom/app.py",
       "sha256": "a9c8efb02f506e6a1c4804412fc83f03c0c8af95864f12c215df975e1ea129e7"
     },
@@ -483,10 +487,6 @@
       "sha256": "72c8db0adda0500e5808cc9bac2547030ec9c24b8a32a8d29d1135002d6e139f"
     },
     {
-      "path": "tests/fixtures/e2e/consumidor_bom/node_modules/coleta-ok/index.js",
-      "sha256": "f456c5966547d4a26d0618a5cb593f82a11ea4c3fc5c297b5fbf4fa7a6eea8af"
-    },
-    {
       "path": "tests/fixtures/e2e/consumidor_bom/pse-config.yaml",
       "sha256": "437a2236aa0ff66caea23899d5b93ce5f41164df45729d0bd236bb76ac0792e6"
     },
@@ -497,6 +497,10 @@
     {
       "path": "tests/fixtures/e2e/consumidor_ruim/README.md",
       "sha256": "683a9f9479b4d92107062fa160a3e3bc8687d4e65f48d935c5483902a0484754"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/_node_modules/rastreador-ui/_dist/index.js",
+      "sha256": "dacb20b91987f711bf615acf0456233f58795fd56a6899ddf43b02d6a25a05e1"
     },
     {
       "path": "tests/fixtures/e2e/consumidor_ruim/app.py",
@@ -517,10 +521,6 @@
     {
       "path": "tests/fixtures/e2e/consumidor_ruim/models.py",
       "sha256": "620118be87d4a81ea087579c9786b96662fe4943b25ee19a8196375856f56943"
-    },
-    {
-      "path": "tests/fixtures/e2e/consumidor_ruim/node_modules/rastreador-ui/dist/index.js",
-      "sha256": "dacb20b91987f711bf615acf0456233f58795fd56a6899ddf43b02d6a25a05e1"
     },
     {
       "path": "tests/fixtures/e2e/consumidor_ruim/pse-config.yaml",
