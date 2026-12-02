@@ -45,7 +45,7 @@ com `requires-human-review: true` — nem com todos os controles satisfeitos o i
 ## Buracos honestos
 - `import-ap` é obrigatório no OSCAL e não existe plano de avaliação: `href` é declarado vazio (`#assessment-plan-not-provided`), não inventado.
 - `not_applicable` (decisão do `project`) **não** é suportado ainda: um controle sem aplicabilidade sai `indeterminate`/`not-satisfied`.
-- O `evidence-bundle/v1-draft` não transporta AUDITADO PARCIAL/FORA DE ALCANCE; por isso `--laudo` é entrada separada. O ideal é estender o contrato.
+- **Alcance (ADR-008):** o bundle pode trazer `scope_coverage` (AUDITADO PARCIAL → `partial`, FORA DE ALCANCE → `out_of_scope`); o OSCAL o lê sem `--laudo`. **Ausente = `scope-coverage: not-declared` (alcance desconhecido), nunca "completo".** `--laudo` continua aceito (deduplicado). A emissão pela pse-suite é opt-in (esquema antigo recusa o campo).
 - O esquema OSCAL usa classes Unicode ECMAScript (`\p{L}`); o validador as traduz para `re` em tempo de validação (o arquivo vendorizado fica intacto).
 - Não testei importação em ferramenta GRC real, só validação contra o JSON Schema oficial.
 - Evidência de projeto é arquivo declarativo sem assinatura: quem a produz é o `project`.

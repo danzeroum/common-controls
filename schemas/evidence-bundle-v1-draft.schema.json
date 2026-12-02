@@ -98,6 +98,25 @@
             }
           }
         },
+        "scope_coverage": {
+          "type": "object",
+          "description": "OPCIONAL (extensão aditiva, ADR-008). Declara os limites de alcance da suíte para que AUDITADO PARCIAL e FORA DE ALCANCE sobrevivam até o perfil. AUSÊNCIA do campo = alcance NÃO declarado (desconhecido), nunca 'alcance completo'. Presente com listas vazias = a suíte declara não ter limite de linguagem. Coberto pelo hash canônico.",
+          "required": ["version", "partial", "out_of_scope"],
+          "additionalProperties": false,
+          "properties": {
+            "version": {"const": "1"},
+            "partial": {
+              "type": "array",
+              "description": "AUDITADO PARCIAL: a suíte lê só alguns vetores deste assunto; 'nenhum achado' ali é parcial.",
+              "items": {"$ref": "#/$defs/scope_subject"}
+            },
+            "out_of_scope": {
+              "type": "array",
+              "description": "FORA DE ALCANCE: a suíte NÃO lê estes arquivos; 'nenhum achado' ali não significa conformidade.",
+              "items": {"$ref": "#/$defs/scope_subject"}
+            }
+          }
+        },
         "integrity": {
           "type": "object",
           "required": ["canonical_hash"],
@@ -209,6 +228,18 @@
           }
         }
       ]
+    }
+  },
+  "$defs": {
+    "scope_subject": {
+      "type": "object",
+      "required": ["kind", "name", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["language"]},
+        "name": {"type": "string", "pattern": "^[A-Za-z0-9+#.\\- ]{1,40}$", "description": "Nome curto (ex.: Rust). Nunca caminho, arquivo ou trecho."},
+        "files": {"type": "integer", "minimum": 1, "description": "Quantidade de arquivos; nunca a lista deles."}
+      }
     }
   }
 }
