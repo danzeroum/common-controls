@@ -262,3 +262,41 @@ jobs:
           path: reports/**
           retention-days: 30
           if-no-files-found: warn
+
+  e2e-chain:
+    name: Cadeia ponta a ponta (pse-suite na versão fixada)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Install pse-suite at the PINNED commit (never main)
+        run: |
+          COMMIT=$(python ci/e2e_chain.py --print-pin)
+          python -m pip install "git+https://github.com/danzeroum/pse-suite.git@${COMMIT}"
+
+      - name: End-to-end chain (pse -> evidence-bundle -> OSCAL AR -> CISO dry-run)
+        run: |
+          mkdir -p reports
+          python ci/e2e_chain.py --workdir "$RUNNER_TEMP/e2e" --summary reports/e2e-summary.json
+
+      - name: Upload e2e summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/e2e-summary.json
+          retention-days: 30
+          if-no-files-found: warn

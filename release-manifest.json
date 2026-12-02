@@ -2,13 +2,13 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:8ec1cb3056e42eab8034b2902ed8d95ef69db0a84b8d5f5cd4faa666bb21a416",
+  "content_root": "sha256:de68e6eef8f884a4458fac040b31181ec7b7caf47f44004d4a4113a5e58eb8dd",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
     {
       "path": ".github/workflows/validate.yml",
-      "sha256": "4c67133b0f8c1249d52fd35c4a3925701309a1dfa8afdda82bda1a8a797ec756"
+      "sha256": "39e886d6b8a743d858f0dc9767b6b3b2ad6e900cf20fdca43d3f1b97cbe67df0"
     },
     {
       "path": ".gitignore",
@@ -20,7 +20,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "574272a58b693d91f7e41163e163e7b1c394b37ec2ba7c3e8af7f046eda7d3d8"
+      "sha256": "885923236664d14d5b8f0158ff3685dec1cd93d34ec13b6eaea8c49626e9bd8a"
     },
     {
       "path": "VERSION",
@@ -37,6 +37,10 @@
     {
       "path": "ci/ciso_assistant_connector.py",
       "sha256": "f7f8464d1a70886a5503665a853a5d81daa71c0f1da4ceea3e4c3712e8bdbdcc"
+    },
+    {
+      "path": "ci/e2e_chain.py",
+      "sha256": "ae80cd3c0a5e539d886d1f20bdbc5401e6465de4b26dcb50032cb60c3cd34581"
     },
     {
       "path": "ci/generate_control_coverage.py",
@@ -443,6 +447,86 @@
       "sha256": "ecea9fbcc2a6fda48957f8b34c13b97ba875a3c02183045c606f4d4abf7eb655"
     },
     {
+      "path": "tests/fixtures/e2e/consumidor_bom/.privacy/third-party-manifest.yml",
+      "sha256": "9ae307d3a67024fa864f1ec058956a208862a2a06a363a1405a4d8d374c63852"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/_node_modules/coleta-ok/index.js",
+      "sha256": "f456c5966547d4a26d0618a5cb593f82a11ea4c3fc5c297b5fbf4fa7a6eea8af"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/app.py",
+      "sha256": "a9c8efb02f506e6a1c4804412fc83f03c0c8af95864f12c215df975e1ea129e7"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/catalog.yaml",
+      "sha256": "0d70c3ae6b7e0cc8c4bb20c426b312b319a2276394060215bda3de8c55b7f407"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/consent-model.yaml",
+      "sha256": "deea0dca386a28b9d08d196e452d8bd00df2b2721157f67db1c2c80e912d45eb"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/eval.csv",
+      "sha256": "7b21aa053b75857bbc8c029532a8de3048e657ebadaa14819a0515e196418cb3"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/fairness-report.yaml",
+      "sha256": "46ca5db895b7d9b42c217d717d2bc8c6dde836e5cec03a6ee7056306c4cec8a1"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/ia.py",
+      "sha256": "e676750209854b20d3c64cca93af166b015465f5f366a5800440979573c1b3e1"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/jobs/purga.py",
+      "sha256": "b15813d6b6a1f828d5d0221a78f049ed7422f0fb6e678c315ee90c014b6a064e"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/lineage.jsonl",
+      "sha256": "72c8db0adda0500e5808cc9bac2547030ec9c24b8a32a8d29d1135002d6e139f"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_bom/pse-config.yaml",
+      "sha256": "437a2236aa0ff66caea23899d5b93ce5f41164df45729d0bd236bb76ac0792e6"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/.privacy/third-party-manifest.yml",
+      "sha256": "74900186e266a9a61154dd4caf7f1e998a9868c46504946e9ed12d980ececc71"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/README.md",
+      "sha256": "683a9f9479b4d92107062fa160a3e3bc8687d4e65f48d935c5483902a0484754"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/_node_modules/rastreador-ui/outdir/index.js",
+      "sha256": "dacb20b91987f711bf615acf0456233f58795fd56a6899ddf43b02d6a25a05e1"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/app.py",
+      "sha256": "c14f13078d52b30a74ba0ed170e5b49cab5c67cced96af1939dce3c863a7a59c"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/catalog.yaml",
+      "sha256": "d4e5c25c99eb07dc2df4bbd6efa214fe197fefa1c5ab791bf0d474720f124bca"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/ia.py",
+      "sha256": "b836dc41241fad9f9d3026743fc6cd4c6e076b2ec2ce82f0ab18ac47d5578ba4"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/ml.py",
+      "sha256": "85501c76acc901c17250d0b14f9f17d3dc47e314db973e61d30cb113bfcd1916"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/models.py",
+      "sha256": "620118be87d4a81ea087579c9786b96662fe4943b25ee19a8196375856f56943"
+    },
+    {
+      "path": "tests/fixtures/e2e/consumidor_ruim/pse-config.yaml",
+      "sha256": "2ea81273a3420f925528d47765170aea8b5b20c70bb788ae748a4a8874344d7f"
+    },
+    {
       "path": "tests/fixtures/evidence-bundle-draft/invalid/authorization-null-with-network.yaml",
       "sha256": "256e763cc43250ee39c3cd01aac947634def8ff251fa1adb3f997cce3a283f0b"
     },
@@ -655,6 +739,10 @@
       "sha256": "aa3386d050008f011b3e108d663ec14017392ac54c336271a6465e06534c1789"
     },
     {
+      "path": "tests/test_e2e_chain.py",
+      "sha256": "e25043c458fc04b0173d09a6dcf764b2cec48a0b0db2b684a80887f6dd8a5edf"
+    },
+    {
       "path": "tests/test_evidence_contract_draft.py",
       "sha256": "bfb491d22b0f82ec693cbeda7d0184017efffa8294c656a294f0030d625488eb"
     },
@@ -704,7 +792,7 @@
     },
     {
       "path": "tests/test_workflow_static.py",
-      "sha256": "5bcdd5fac77177102c52e424dc799e7a6136a9def4321205e629e6c3ec14d9e1"
+      "sha256": "44ae6e854fa294db18f3c9dba49518f81618c636cbba1fba426155bb8624075b"
     }
   ],
   "required_paths": [

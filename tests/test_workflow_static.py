@@ -41,6 +41,26 @@ CANONICAL_COMMANDS = [
 ]
 
 
+E2E_JOB = "e2e-chain"
+E2E_PIN_STEP = r'pip install "git\+https://github\.com/danzeroum/pse-suite\.git@\$\{COMMIT\}"'
+E2E_COMMIT_FROM_CATALOG = r"COMMIT=\$\(python ci/e2e_chain\.py --print-pin\)"
+
+
+def _check_e2e_job(job_text: str, forbidden_refs: list[str]) -> list[str]:
+    """O job e2e instala a pse-suite SOMENTE por commit lido do catálogo (invariante 5 do plano)."""
+    errs: list[str] = []
+    if not re.search(E2E_COMMIT_FROM_CATALOG, job_text):
+        errs.append("job e2e-chain: o commit deve vir do catálogo (`COMMIT=$(python ci/e2e_chain.py --print-pin)`) — baixar suítes só por commit fixado")
+    if not re.search(E2E_PIN_STEP, job_text):
+        errs.append("job e2e-chain: a pse-suite deve ser instalada por `git+https://github.com/danzeroum/pse-suite.git@${COMMIT}` — baixar suítes só por commit fixado")
+    if re.search(r"pse-suite(?:\.git)?@(?!\$\{COMMIT\})", job_text):
+        errs.append("job e2e-chain: referência móvel/literal à pse-suite (main, branch, tag) — baixar suítes só por commit fixado")
+    for ref in forbidden_refs:
+        if "pse-suite" not in ref and ref in job_text:
+            errs.append(f"job e2e-chain referencia {ref} — baixar suítes externas além da pse-suite fixada é proibido")
+    return errs
+
+
 def validate_workflow_at(workflow_path: Path) -> tuple[int, list[str]]:
     """Valida um workflow YAML arbitrário. Retorna (exit_code, errors).
 
@@ -131,17 +151,25 @@ def validate_workflow_at(workflow_path: Path) -> tuple[int, list[str]]:
         if re.search(pattern, text):
             errors.append(f"workflow contém padrão de rede proibido: {pattern}")
 
-    # Sem referências a repositórios externos
+    # Sem referências a repositórios externos — EXCETO o job `e2e-chain`, que instala a pse-suite
+    # em um commit FIXADO pelo catálogo (nunca main/branch/tag móvel) e nada além disso.
     forbidden_refs = [
         "github.com/danzeroum/pse-suite",
         "github.com/danzeroum/qa-suite",
         "github.com/danzeroum/project",
     ]
-    for ref in forbidden_refs:
-        if ref in text:
-            errors.append(
-                f"workflow referencia {ref} — CI não deve baixar suítes externas"
-            )
+    scanned = {"<topo>": yaml.safe_dump({k: v for k, v in doc.items() if k != "jobs"})}
+    for job_name, job in (doc.get("jobs") or {}).items():
+        scanned[job_name] = yaml.safe_dump(job)
+    for job_name, jt in scanned.items():
+        if job_name == E2E_JOB:
+            errors.extend(_check_e2e_job(jt, forbidden_refs))
+            continue
+        for ref in forbidden_refs:
+            if ref in jt:
+                errors.append(
+                    f"workflow referencia {ref} (job {job_name!r}) — CI não deve baixar suítes externas"
+                )
 
     if errors:
         return 1, errors

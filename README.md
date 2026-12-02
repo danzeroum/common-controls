@@ -48,6 +48,12 @@ Assessment Results 1.1.3**, validado contra o esquema oficial vendorizado. Ver `
 `ci/ciso_assistant_connector.py --dry-run` gera o **plano** de requisições para o CISO Assistant a partir do OSCAL AR
 (sem rede, sem credencial, sem escrita). Decisão e comparação de destinos: `docs/ADR-006-grc-connector-pilot.md`.
 
+## Cadeia ponta a ponta
+
+`ci/e2e_chain.py` (job `e2e-chain` do CI) instala a pse-suite **no commit fixado pelo catálogo** (nunca `main`) e roda
+`pse` → `pse evidence-bundle` → OSCAL AR → conector CISO `--dry-run`, conferindo: OSCAL válido, nenhum controle `blocked`
+para a versão fixada, bundle de versão não fixada **bloqueado**, plano com 0 escritas. Ver ADR-007.
+
 ## Convenções de segurança
 
 - Ausência, erro, expiração ou incompatibilidade de evidência resulta em `not_satisfied`.
