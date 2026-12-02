@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:5338fa5345fe99b83530a5cfb8c725ded95412d61c803ce900fd452412940ed7",
+  "content_root": "sha256:614a574e8cb59ea71053c80ed95e2723078a47d6df17d421df264ecc9b38624b",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -32,7 +32,7 @@
     },
     {
       "path": "ci/canonical_evidence.py",
-      "sha256": "59022839bf7a62e8e536f91970cd5bcf876eba120c41a590e1b85c946c80d5be"
+      "sha256": "3341c2af4306afd1af523a55504cacd6b690fc812791554499739e9d1da849b2"
     },
     {
       "path": "ci/ciso_assistant_connector.py",
@@ -80,7 +80,7 @@
     },
     {
       "path": "ci/oscal_assessment_results.py",
-      "sha256": "b3caeb7ac8d7de8bc4b1d101ff3dbb0713440e73287538fad775c3faa9b58bfe"
+      "sha256": "3e6711a1270938711f97cb0c79ee1fbde72c7621f52d33bdce9a1d5b6f1acc6a"
     },
     {
       "path": "ci/validate_catalog.py",
@@ -223,6 +223,10 @@
       "sha256": "7cac110f1e8907ccf62a8c49d97ede6bd262c90bbdeda342ed31c1477b087362"
     },
     {
+      "path": "docs/ADR-009-evidencia-de-projeto-amarrada.md",
+      "sha256": "d0f91935b5052a8084a3647cde88424e7cb33f301641e939139c232fb8f2b122"
+    },
+    {
       "path": "docs/AGENT_EXECUTION_PROMPT.md",
       "sha256": "243c9f4efea79367494c68fb19503836826eb9a900d8cb1d54aaf2fee03acb0a"
     },
@@ -244,7 +248,7 @@
     },
     {
       "path": "docs/OSCAL_ASSESSMENT_RESULTS.md",
-      "sha256": "086b9b28da6c3d56d18a9d3c0f87e184799d1ae1f205924cc6b6a3012e562d4d"
+      "sha256": "6724479d4b3c2a9c4404ce4d5fb487f2a16261a094a5e1a31b72ab2555116f93"
     },
     {
       "path": "docs/PROJECT_SUITE_CONTRACT_COMPATIBILITY.md",
@@ -409,6 +413,10 @@
     {
       "path": "schemas/profile.schema.json",
       "sha256": "8e8ce5118e9697ccb31d19d3c474673172bcd69a4d267f32b09eefc162bf7283"
+    },
+    {
+      "path": "schemas/project-evidence.schema.json",
+      "sha256": "00c97bcf33ace3e94b2c46d493070022d9a686f24130b67958faf8717bb461b1"
     },
     {
       "path": "schemas/suite-capabilities.schema.json",
@@ -797,6 +805,10 @@
     {
       "path": "tests/test_profiles.py",
       "sha256": "e4d3f4e6d09a726cfd2c47574b5e12ae9769567235e1ead35058941f23d69080"
+    },
+    {
+      "path": "tests/test_project_evidence_contract.py",
+      "sha256": "25d3312d72069f45c8beb214a07fc25252613d70fc4ccedc265ce9da64498aa3"
     },
     {
       "path": "tests/test_pse_021_controls.py",
