@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:15e83e28775ba05b97c29d466dfca0859339f5bac56680fe07c07424a7560141",
+  "content_root": "sha256:614a574e8cb59ea71053c80ed95e2723078a47d6df17d421df264ecc9b38624b",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -223,6 +223,10 @@
       "sha256": "7cac110f1e8907ccf62a8c49d97ede6bd262c90bbdeda342ed31c1477b087362"
     },
     {
+      "path": "docs/ADR-009-evidencia-de-projeto-amarrada.md",
+      "sha256": "d0f91935b5052a8084a3647cde88424e7cb33f301641e939139c232fb8f2b122"
+    },
+    {
       "path": "docs/AGENT_EXECUTION_PROMPT.md",
       "sha256": "243c9f4efea79367494c68fb19503836826eb9a900d8cb1d54aaf2fee03acb0a"
     },
@@ -409,6 +413,10 @@
     {
       "path": "schemas/profile.schema.json",
       "sha256": "8e8ce5118e9697ccb31d19d3c474673172bcd69a4d267f32b09eefc162bf7283"
+    },
+    {
+      "path": "schemas/project-evidence.schema.json",
+      "sha256": "00c97bcf33ace3e94b2c46d493070022d9a686f24130b67958faf8717bb461b1"
     },
     {
       "path": "schemas/suite-capabilities.schema.json",
@@ -797,6 +805,10 @@
     {
       "path": "tests/test_profiles.py",
       "sha256": "e4d3f4e6d09a726cfd2c47574b5e12ae9769567235e1ead35058941f23d69080"
+    },
+    {
+      "path": "tests/test_project_evidence_contract.py",
+      "sha256": "25d3312d72069f45c8beb214a07fc25252613d70fc4ccedc265ce9da64498aa3"
     },
     {
       "path": "tests/test_pse_021_controls.py",
