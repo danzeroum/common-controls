@@ -22,6 +22,8 @@ from typing import Any
 import yaml
 import jsonschema
 
+from sensitive_content import check_sensitive_content  # fonte única (ci/lib)
+
 REPO = Path(__file__).resolve().parent.parent.parent
 BUILDER_VERSION = "0.1.0"
 
@@ -226,24 +228,6 @@ def map_severity(pse_sev: str) -> str:
     if pse_sev not in mapping:
         raise BuilderError(f"severidade PSE desconhecida: {pse_sev}", "BUILDER-UNKNOWN-SEVERITY")
     return mapping[pse_sev]
-
-
-def check_sensitive_content(text: str) -> bool:
-    """Detecta padrões de segredo/PII em texto. Retorna True se suspeito."""
-    if not text:
-        return False
-    text_lower = text.lower()
-    patterns = [
-        r"api[_-]?key", r"secret", r"token", r"password",
-        r"(?<!hardcoded-)\bcredential\b",
-        r"bearer\s+[a-z0-9\-_]{20,}", r"[a-z0-9]{32,}",
-        r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}",
-        r"-----BEGIN (RSA )?PRIVATE KEY-----", r"ssh-(rsa|ed25519)",
-    ]
-    for pattern in patterns:
-        if re.search(pattern, text_lower):
-            return True
-    return False
 
 
 def sanitize_string(text: str, field_name: str) -> str:

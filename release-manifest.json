@@ -2,7 +2,7 @@
   "manifest_version": "1.0",
   "repository": "danzeroum/common-controls",
   "version": "0.2.0",
-  "content_root": "sha256:5b047ac4c031c3c8f56c14b37f655c36e2ee6cdfc8a165d41cb85e55c9de9963",
+  "content_root": "sha256:bbc0666587c0a3d7fbf6b54ffd4612c8bc09f14388b06d46b035bad7ab22da25",
   "generator": "ci/verify_release_manifest.py",
   "generator_version": "0.1.0",
   "files": [
@@ -56,7 +56,11 @@
     },
     {
       "path": "ci/lib/control_assessment_builder.py",
-      "sha256": "208c7e03d7f562e17a45c047d55e6661f37e9f8856f959db4598cad7924d8225"
+      "sha256": "c7f566f5e9891800da4d076eef4156a3a42a41a102960097b2ec38b8243dba15"
+    },
+    {
+      "path": "ci/lib/sensitive_content.py",
+      "sha256": "3dca25367b6cdda505bae6505c04ecb1c1fb53b5b5b3fdccc923468d2a91a8dd"
     },
     {
       "path": "ci/normalize_evidence_bundle_to_assessment.py",
@@ -68,7 +72,7 @@
     },
     {
       "path": "ci/normalize_pse_evidence_bundle.py",
-      "sha256": "5e4f40731811358b44dca1ebd0c5f3bf0f7ad686d08cd3fb1794d63eef0c5614"
+      "sha256": "ecae12876920208236aca2586ea847cbdfdcef3fbcd68a74d22bf071c57b0820"
     },
     {
       "path": "ci/oscal_assessment_results.py",
@@ -352,7 +356,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "a79bb5f23e68ee2543c57de2c25405404258e0a714a7ba6f44326f7050dadaf2"
+      "sha256": "07574b757c4a4f850960057b8d1c5366a545518a803ebb948b077c7d19310f9a"
     },
     {
       "path": "requirements-dev.txt",
@@ -587,6 +591,18 @@
       "sha256": "799cf21ff0e11f2db31590f1a60836350be09c4c69be9f79a23ae36ff40f5b8d"
     },
     {
+      "path": "tests/fixtures/pse-0.22.1/bundle.json",
+      "sha256": "2cfca8ea2fe7bf242a7357e89118e10572f96dd4c3c453e9d5bf21ea3779e2c7"
+    },
+    {
+      "path": "tests/fixtures/pse-0.22.1/context.json",
+      "sha256": "86578710507b3b5b9fd1a2bf1811bff73cd694ca95713811ae2a76d0f1ddf776"
+    },
+    {
+      "path": "tests/fixtures/pse-0.22.1/laudo-consumidor-ruim.json",
+      "sha256": "70cf9be180c2a1cb4d532ad2a602f397d450da3661681eba06e12b53ccfe1d88"
+    },
+    {
       "path": "tests/fixtures/valid/assessment-blocked.yaml",
       "sha256": "3fb898fb8924387be1af8d341295abbd02a4d97972ddafa9e315cf3c233d8545"
     },
@@ -640,7 +656,7 @@
     },
     {
       "path": "tests/test_oscal_ar.py",
-      "sha256": "4adccd7c763029ec06d3d319a41d9250f0b55eaa57950dcdf806864f04a8c3bb"
+      "sha256": "d31be526c68a86a37fdf2a3fb2e208e75ff329ad8957b5f825fefd5c8e3d64ac"
     },
     {
       "path": "tests/test_profiles.py",
@@ -657,6 +673,10 @@
     {
       "path": "tests/test_schema_anchoring.py",
       "sha256": "c689395a846642e84c16031cd7e414a246db025b45596b076ae2108f2a55c5cb"
+    },
+    {
+      "path": "tests/test_sensitive_content.py",
+      "sha256": "409a93d9855492199aaddd35e48acfb49aa55bae1fa81bcb049ed0b2a1753f35"
     },
     {
       "path": "tests/test_suite_compatibility.py",
